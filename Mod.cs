@@ -10,6 +10,7 @@ using PriceAdjuster.Systems.Net.Logic;
 using PriceAdjuster.Systems.Net.UI;
 using PriceAdjuster.Systems.Prefab;
 using UnityEngine;
+using UISubnetPricingSystem = PriceAdjuster.Systems.Subnet.UISubnetPricingSystem;
 
 namespace PriceAdjuster
 {

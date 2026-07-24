@@ -7,11 +7,11 @@ using Unity.Entities;
 using UnityEngine;
 using SubNet = Game.Prefabs.SubNet;
 
-namespace PriceAdjuster.Systems.Net.UI
+namespace PriceAdjuster.Systems.Subnet
 {
     /// <summary>
     /// This system is an odd one out - it handles primarily recalculating prices of pre-made interchanges
-    /// in the UI. Computes a length-weighted average price coefficient from the individual sub-net
+    /// in the UI. Computes a length-weighted average price coefficient from the individual subnet
     /// segments (comparing current vs original PlaceableNetData) and applies it to the original
     /// interchange cost.
     /// </summary>
