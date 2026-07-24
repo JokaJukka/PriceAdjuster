@@ -1,3 +1,4 @@
+using System.Linq;
 using Game;
 using Game.Prefabs;
 using PriceAdjuster.Components;
@@ -18,6 +19,33 @@ namespace PriceAdjuster.Systems.Net.UI
         protected abstract float PriceCoefficient(T detailData);
 
         protected abstract float UpkeepCoefficient(T detailData);
+
+        protected override void OnCreate()
+        {
+            base.OnCreate();
+
+            InitialQuery = GetEntityQuery(new EntityQueryDesc
+            {
+                All = new[]
+                {
+                    ComponentType.ReadWrite<PlaceableNetData>(),
+                    ComponentType.ReadOnly<T>()
+                },
+                None = new[] { ComponentType.ReadOnly<OriginalPlaceableNetProps>() }
+            });
+
+            RecalcQuery = GetEntityQuery(new EntityQueryDesc
+            {
+                All = new[]
+                {
+                    ComponentType.ReadWrite<PlaceableNetData>(),
+                    ComponentType.ReadOnly<T>(),
+                    ComponentType.ReadWrite<ScheduledPriceRecalculation>()
+                }
+            });
+
+            RequireAnyForUpdate(InitialQuery, RecalcQuery);
+        }
 
         protected override void OnUpdate()
         {

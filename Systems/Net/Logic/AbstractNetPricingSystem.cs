@@ -19,6 +19,33 @@ namespace PriceAdjuster.Systems.Net.Logic
 
         protected abstract float UpkeepCoefficient(T detailData);
 
+        protected override void OnCreate()
+        {
+            base.OnCreate();
+
+            InitialQuery = GetEntityQuery(new EntityQueryDesc
+            {
+                All = new[]
+                {
+                    ComponentType.ReadWrite<PlaceableNetComposition>(),
+                    ComponentType.ReadOnly<T>()
+                },
+                None = new[] { ComponentType.ReadOnly<OriginalPlaceableNetProps>() }
+            });
+
+            RecalcQuery = GetEntityQuery(new EntityQueryDesc
+            {
+                All = new[]
+                {
+                    ComponentType.ReadWrite<PlaceableNetComposition>(),
+                    ComponentType.ReadOnly<T>(),
+                    ComponentType.ReadWrite<ScheduledPriceRecalculation>()
+                }
+            });
+
+            RequireAnyForUpdate(InitialQuery, RecalcQuery);
+        }
+
         protected override void OnUpdate()
         {
             InitializeNewPrices();
