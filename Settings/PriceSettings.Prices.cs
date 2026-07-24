@@ -23,6 +23,7 @@ namespace PriceAdjuster.Settings
         [SettingsUISection(PricesTab, PresetGroup)]
         public PresetsEnum Preset { get; set; }
 
+        [Colossal.Json.Exclude]
         [SettingsUISlider(min = 0.5f, max = 25f, step = 0.5f, unit = Unit.kFloatTwoFractions)]
         [SettingsUISection(PricesTab, RoadTypeGroup)]
         [SettingsUIDisableByCondition(typeof(PriceSettings), nameof(IsNotCustomPreset))]
@@ -41,6 +42,7 @@ namespace PriceAdjuster.Settings
             set => CustomRoadPriceMultiplier = value;
         }
 
+        [Colossal.Json.Exclude]
         [SettingsUISlider(min = 0.5f, max = 25f, step = 0.5f, unit = Unit.kFloatTwoFractions)]
         [SettingsUISection(PricesTab, RoadTypeGroup)]
         [SettingsUIDisableByCondition(typeof(PriceSettings), nameof(IsNotCustomPreset))]
@@ -59,6 +61,7 @@ namespace PriceAdjuster.Settings
             set => CustomHighwayPriceMultiplier = value;
         }
 
+        [Colossal.Json.Exclude]
         [SettingsUISlider(min = 0.5f, max = 25f, step = 0.5f, unit = Unit.kFloatTwoFractions)]
         [SettingsUISection(PricesTab, RoadTypeGroup)]
         [SettingsUIDisableByCondition(typeof(PriceSettings), nameof(IsNotCustomPreset))]
@@ -77,6 +80,7 @@ namespace PriceAdjuster.Settings
             set => CustomRoundaboutPriceMultiplier = value;
         }
 
+        [Colossal.Json.Exclude]
         [SettingsUISlider(min = 0.5f, max = 25f, step = 0.5f, unit = Unit.kFloatTwoFractions)]
         [SettingsUISection(PricesTab, TrackTypeGroup)]
         [SettingsUIDisableByCondition(typeof(PriceSettings), nameof(IsNotCustomPreset))]
@@ -95,6 +99,7 @@ namespace PriceAdjuster.Settings
             set => CustomTrainTrackPriceMultiplier = value;
         }
 
+        [Colossal.Json.Exclude]
         [SettingsUISlider(min = 0.5f, max = 25f, step = 0.5f, unit = Unit.kFloatTwoFractions)]
         [SettingsUISection(PricesTab, TrackTypeGroup)]
         [SettingsUIDisableByCondition(typeof(PriceSettings), nameof(IsNotCustomPreset))]
@@ -113,6 +118,7 @@ namespace PriceAdjuster.Settings
             set => CustomTramTrackPriceMultiplier = value;
         }
 
+        [Colossal.Json.Exclude]
         [SettingsUISlider(min = 0.5f, max = 25f, step = 0.5f, unit = Unit.kFloatTwoFractions)]
         [SettingsUISection(PricesTab, TrackTypeGroup)]
         [SettingsUIDisableByCondition(typeof(PriceSettings), nameof(IsNotCustomPreset))]
@@ -130,7 +136,8 @@ namespace PriceAdjuster.Settings
             }
             set => CustomSubwayTrackPriceMultiplier = value;
         }
-        
+
+        [Colossal.Json.Exclude]
         [SettingsUISection(PricesTab, MiscGroup)]
         [SettingsUIButton]
         [SettingsUIConfirmation]

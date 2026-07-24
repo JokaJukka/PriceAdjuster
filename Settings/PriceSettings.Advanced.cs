@@ -4,6 +4,7 @@ namespace PriceAdjuster.Settings
 {
     public sealed partial class PriceSettings
     {
+        [Colossal.Json.Exclude]
         [SettingsUISection(AdvancedTab, MiscGroup)]
         [SettingsUIButton]
         [SettingsUIConfirmation]
