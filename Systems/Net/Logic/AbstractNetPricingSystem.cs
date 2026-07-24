@@ -58,6 +58,9 @@ namespace PriceAdjuster.Systems.Net.Logic
             var entitiesData = InitialQuery.ToComponentDataArray<PlaceableNetComposition>(Allocator.Temp);
             var entitiesDetailData = InitialQuery.ToComponentDataArray<T>(Allocator.Temp);
 
+            if (entitiesData.Length > 0)
+                Mod.log.Info($"Found {entitiesData.Length} {typeof(T)} entities to be initialized!");
+
             for (var i = 0; i < entitiesData.Length; i++)
             {
                 var entityData = entitiesData[i];
@@ -79,6 +82,9 @@ namespace PriceAdjuster.Systems.Net.Logic
             var entitiesData = RecalcQuery.ToComponentDataArray<PlaceableNetComposition>(Allocator.Temp);
             var entitiesOriginalPrices = RecalcQuery.ToComponentDataArray<OriginalPlaceableNetProps>(Allocator.Temp);
             var entitiesDetailData = RecalcQuery.ToComponentDataArray<T>(Allocator.Temp);
+
+            if (entitiesData.Length > 0)
+                Mod.log.Info($"Found {entitiesData.Length} {typeof(T)} entities to be updated!");
 
             for (var i = 0; i < entitiesData.Length; i++)
             {
