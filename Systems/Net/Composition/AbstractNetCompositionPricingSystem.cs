@@ -5,12 +5,14 @@ using Unity.Collections;
 using Unity.Entities;
 using UnityEngine;
 
-namespace PriceAdjuster.Systems.Net.Logic
+namespace PriceAdjuster.Systems.Net.Composition
 {
     /// <summary>
-    ///     This class serves as template for modifying the pricing of existing & to-be created networks.
+    ///     This class serves as template for modifying the pricing of references to networks' prefabs.
+    ///     (the modification is reflected in the building of networks)
     /// </summary>
-    public abstract partial class AbstractNetPricingSystem<T> : GameSystemBase where T : unmanaged, IComponentData
+    public abstract partial class AbstractNetCompositionPricingSystem<T> : GameSystemBase
+        where T : unmanaged, IComponentData
     {
         protected EntityQuery InitialQuery;
         protected EntityQuery RecalcQuery;

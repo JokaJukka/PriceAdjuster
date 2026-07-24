@@ -1,4 +1,3 @@
-using System.Linq;
 using Game;
 using Game.Prefabs;
 using PriceAdjuster.Components;
@@ -6,12 +5,13 @@ using Unity.Collections;
 using Unity.Entities;
 using UnityEngine;
 
-namespace PriceAdjuster.Systems.Net.UI
+namespace PriceAdjuster.Systems.Net.Data
 {
     /// <summary>
-    ///     This class serves as template for modifying the pricing of networks only in UI.
+    ///     This class serves as template for modifying the pricing of networks' prefabs themselves.
+    ///     (the modification is reflected in the game UI, not in the networks & their building themselves)
     /// </summary>
-    public abstract partial class AbstractUINetPricingSystem<T> : GameSystemBase where T : unmanaged, IComponentData
+    public abstract partial class AbstractNetDataPricingSystem<T> : GameSystemBase where T : unmanaged, IComponentData
     {
         protected EntityQuery InitialQuery;
         protected EntityQuery RecalcQuery;

@@ -1,10 +1,9 @@
 using Game.Prefabs;
 
-namespace PriceAdjuster.Systems.Net.UI
+namespace PriceAdjuster.Systems.Net.Data
 {
-    public partial class UIRoadPricingSystem : AbstractUINetPricingSystem<RoadData>
+    public partial class RoadDataPricingSystem : AbstractNetDataPricingSystem<RoadData>
     {
-
         protected override float PriceCoefficient(RoadData detailData)
         {
             return (detailData.m_Flags & RoadFlags.UseHighwayRules) != 0

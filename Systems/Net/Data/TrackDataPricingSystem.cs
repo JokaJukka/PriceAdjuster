@@ -1,9 +1,9 @@
 using Game.Net;
 using Game.Prefabs;
 
-namespace PriceAdjuster.Systems.Net.UI
+namespace PriceAdjuster.Systems.Net.Data
 {
-    public partial class UITrackPricingSystem : AbstractUINetPricingSystem<TrackData>
+    public partial class TrackDataPricingSystem : AbstractNetDataPricingSystem<TrackData>
     {
         protected override float PriceCoefficient(TrackData detailData)
         {

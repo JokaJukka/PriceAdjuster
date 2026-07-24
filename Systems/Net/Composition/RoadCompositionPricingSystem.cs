@@ -1,8 +1,8 @@
 using Game.Prefabs;
 
-namespace PriceAdjuster.Systems.Net.Logic
+namespace PriceAdjuster.Systems.Net.Composition
 {
-    public partial class RoadPricingSystem : AbstractNetPricingSystem<RoadComposition>
+    public partial class RoadCompositionPricingSystem : AbstractNetCompositionPricingSystem<RoadComposition>
     {
         protected override float PriceCoefficient(RoadComposition detailData)
         {
