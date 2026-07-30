@@ -6,7 +6,9 @@ using Game.SceneFlow;
 using PriceAdjuster.Locale;
 using PriceAdjuster.Settings;
 using PriceAdjuster.Systems;
+using PriceAdjuster.Systems.Net.Composition;
 using PriceAdjuster.Systems.Net.Data;
+using PriceAdjuster.Systems.Net.Lookup;
 using PriceAdjuster.Systems.Prefab;
 using UnityEngine;
 using UISubnetPricingSystem = PriceAdjuster.Systems.Subnet.UISubnetPricingSystem;
@@ -39,11 +41,12 @@ namespace PriceAdjuster
             // Prefab updates
             updateSystem.UpdateAt<NetObjectPricingSystem>(SystemUpdatePhase.Modification1);
 
-            // Net Logic updates
-            // updateSystem.UpdateAt<RoadPricingSystem>(SystemUpdatePhase.Modification1);
-            // updateSystem.UpdateAt<TrackPricingSystem>(SystemUpdatePhase.Modification1);
-
-            // Net UI updates
+            // Net updates
+            updateSystem.UpdateAt<RoadCompositionPricingSystem>(SystemUpdatePhase.Modification1);
+            updateSystem.UpdateAt<TrackCompositionPricingSystem>(SystemUpdatePhase.Modification1);
+            updateSystem.UpdateAt<ElectricityLookupPricingSystem>(SystemUpdatePhase.Modification1);
+            
+            updateSystem.UpdateAt<ElectricityConnectionDataPricingSystem>(SystemUpdatePhase.Modification1);
             updateSystem.UpdateAt<RoadDataPricingSystem>(SystemUpdatePhase.Modification1);
             updateSystem.UpdateAt<TrackDataPricingSystem>(SystemUpdatePhase.Modification1);
 
