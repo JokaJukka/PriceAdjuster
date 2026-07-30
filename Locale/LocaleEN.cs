@@ -31,6 +31,7 @@ namespace PriceAdjuster.Locale
                 { _settings.GetOptionGroupLocaleID(PriceSettings.PresetGroup), "Presets" },
                 { _settings.GetOptionGroupLocaleID(PriceSettings.RoadTypeGroup), "Road settings" },
                 { _settings.GetOptionGroupLocaleID(PriceSettings.TrackTypeGroup), "Track settings" },
+                { _settings.GetOptionGroupLocaleID(PriceSettings.UtilityTypeGroup), "Utility settings" },
                 { _settings.GetOptionGroupLocaleID(PriceSettings.MiscGroup), "Misc" },
 
                 // Prices tab
