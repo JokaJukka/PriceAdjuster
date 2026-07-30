@@ -38,7 +38,7 @@ namespace PriceAdjuster.Settings
                 return Preset switch
                 {
                     PresetsEnum.Vanilla => 1f,
-                    PresetsEnum.Balanced => 2.5f,
+                    PresetsEnum.Balanced => 2f,
                     PresetsEnum.Realistic => 6f,
                     _ => CustomRoadPriceMultiplier
                 };
@@ -57,7 +57,7 @@ namespace PriceAdjuster.Settings
                 return Preset switch
                 {
                     PresetsEnum.Vanilla => 1f,
-                    PresetsEnum.Balanced => 8f,
+                    PresetsEnum.Balanced => 6.5f,
                     PresetsEnum.Realistic => 20f,
                     _ => CustomHighwayPriceMultiplier
                 };
@@ -95,7 +95,7 @@ namespace PriceAdjuster.Settings
                 return Preset switch
                 {
                     PresetsEnum.Vanilla => 1f,
-                    PresetsEnum.Balanced => 5f,
+                    PresetsEnum.Balanced => 4f,
                     PresetsEnum.Realistic => 12f,
                     _ => CustomTrainTrackPriceMultiplier
                 };
@@ -114,7 +114,7 @@ namespace PriceAdjuster.Settings
                 return Preset switch
                 {
                     PresetsEnum.Vanilla => 1f,
-                    PresetsEnum.Balanced => 8f,
+                    PresetsEnum.Balanced => 6.5f,
                     PresetsEnum.Realistic => 20f,
                     _ => CustomTramTrackPriceMultiplier
                 };
@@ -133,7 +133,7 @@ namespace PriceAdjuster.Settings
                 return Preset switch
                 {
                     PresetsEnum.Vanilla => 1f,
-                    PresetsEnum.Balanced => 8f,
+                    PresetsEnum.Balanced => 6.5f,
                     PresetsEnum.Realistic => 20f,
                     _ => CustomSubwayTrackPriceMultiplier
                 };
@@ -152,7 +152,7 @@ namespace PriceAdjuster.Settings
                 return Preset switch
                 {
                     PresetsEnum.Vanilla => 1f,
-                    PresetsEnum.Balanced => 4f,
+                    PresetsEnum.Balanced => 3.5f,
                     PresetsEnum.Realistic => 10f,
                     _ => CustomLowVoltagePriceMultiplier
                 };
@@ -171,7 +171,7 @@ namespace PriceAdjuster.Settings
                 return Preset switch
                 {
                     PresetsEnum.Vanilla => 1f,
-                    PresetsEnum.Balanced => 6f,
+                    PresetsEnum.Balanced => 5f,
                     PresetsEnum.Realistic => 15f,
                     _ => CustomHighVoltagePriceMultiplier
                 };
@@ -249,6 +249,8 @@ namespace PriceAdjuster.Settings
             CustomTrainTrackPriceMultiplier = 1f;
             CustomTramTrackPriceMultiplier = 1f;
             CustomSubwayTrackPriceMultiplier = 1f;
+            CustomLowVoltagePriceMultiplier = 1f;
+            CustomHighVoltagePriceMultiplier = 1f;
             CustomWaterPriceMultiplier = 1f;
             CustomSewagePriceMultiplier = 1f;
         }
