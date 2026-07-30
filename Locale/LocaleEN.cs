@@ -237,7 +237,7 @@ namespace PriceAdjuster.Locale
                 },
                 { WelcomePopupSystem.PopupApplyBalancedKey, "Apply the \"Balanced\" preset" },
                 { WelcomePopupSystem.PopupApplyRealisticKey, "Apply the \"Realistic\" preset" },
-                { WelcomePopupSystem.PopupKeepVanillaKey, "Keep the base game settings" }
+                { WelcomePopupSystem.PopupKeepVanillaKey, "Keep the base game settings for now" }
             };
         }
 

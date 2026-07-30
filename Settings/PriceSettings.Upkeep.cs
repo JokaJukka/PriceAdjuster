@@ -6,42 +6,42 @@ namespace PriceAdjuster.Settings
     public sealed partial class PriceSettings
     {
         [SettingsUIMultilineText]
-        [SettingsUISection(UpkeepTab, RoadTypeGroup)]
+        [SettingsUISection(UpkeepTab, TopGroup)]
         public string UpkeepNotes => string.Empty;
 
-        [SettingsUISlider(min = 0.5f, max = 5f, step = 0.25f, unit = Unit.kFloatTwoFractions)]
+        [SettingsUISlider(min = 0.1f, max = 4f, step = 0.1f, unit = Unit.kFloatTwoFractions)]
         [SettingsUISection(UpkeepTab, RoadTypeGroup)]
         public float RoadUpkeepMultiplier { get; set; } = 1f;
 
-        [SettingsUISlider(min = 0.5f, max = 5f, step = 0.25f, unit = Unit.kFloatTwoFractions)]
+        [SettingsUISlider(min = 0.1f, max = 4f, step = 0.1f, unit = Unit.kFloatTwoFractions)]
         [SettingsUISection(UpkeepTab, RoadTypeGroup)]
         public float HighwayUpkeepMultiplier { get; set; } = 1f;
 
-        [SettingsUISlider(min = 0.5f, max = 5f, step = 0.25f, unit = Unit.kFloatTwoFractions)]
+        [SettingsUISlider(min = 0.1f, max = 4f, step = 0.1f, unit = Unit.kFloatTwoFractions)]
         [SettingsUISection(UpkeepTab, TrackTypeGroup)]
         public float TrainTrackUpkeepMultiplier { get; set; } = 1f;
 
-        [SettingsUISlider(min = 0.5f, max = 5f, step = 0.25f, unit = Unit.kFloatTwoFractions)]
+        [SettingsUISlider(min = 0.1f, max = 4f, step = 0.1f, unit = Unit.kFloatTwoFractions)]
         [SettingsUISection(UpkeepTab, TrackTypeGroup)]
         public float TramTrackUpkeepMultiplier { get; set; } = 1f;
 
-        [SettingsUISlider(min = 0.5f, max = 5f, step = 0.25f, unit = Unit.kFloatTwoFractions)]
+        [SettingsUISlider(min = 0.1f, max = 4f, step = 0.1f, unit = Unit.kFloatTwoFractions)]
         [SettingsUISection(UpkeepTab, TrackTypeGroup)]
         public float SubwayTrackUpkeepMultiplier { get; set; } = 1f;
 
-        [SettingsUISlider(min = 0.5f, max = 5f, step = 0.25f, unit = Unit.kFloatTwoFractions)]
+        [SettingsUISlider(min = 0.1f, max = 4f, step = 0.1f, unit = Unit.kFloatTwoFractions)]
         [SettingsUISection(UpkeepTab, UtilityTypeGroup)]
         public float LowVoltageUpkeepMultiplier { get; set; } = 1f;
 
-        [SettingsUISlider(min = 0.5f, max = 5f, step = 0.25f, unit = Unit.kFloatTwoFractions)]
+        [SettingsUISlider(min = 0.1f, max = 4f, step = 0.1f, unit = Unit.kFloatTwoFractions)]
         [SettingsUISection(UpkeepTab, UtilityTypeGroup)]
         public float HighVoltageUpkeepMultiplier { get; set; } = 1f;
 
-        [SettingsUISlider(min = 0.5f, max = 5f, step = 0.25f, unit = Unit.kFloatTwoFractions)]
+        [SettingsUISlider(min = 0.1f, max = 4f, step = 0.1f, unit = Unit.kFloatTwoFractions)]
         [SettingsUISection(UpkeepTab, UtilityTypeGroup)]
         public float WaterUpkeepMultiplier { get; set; } = 1f;
 
-        [SettingsUISlider(min = 0.5f, max = 5f, step = 0.25f, unit = Unit.kFloatTwoFractions)]
+        [SettingsUISlider(min = 0.1f, max = 4f, step = 0.1f, unit = Unit.kFloatTwoFractions)]
         [SettingsUISection(UpkeepTab, UtilityTypeGroup)]
         public float SewageUpkeepMultiplier { get; set; } = 1f;
 
