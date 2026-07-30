@@ -29,9 +29,9 @@ namespace PriceAdjuster.Locale
                 },
                 { _settings.GetOptionTabLocaleID(PriceSettings.AdvancedTab), "Advanced" },
                 { _settings.GetOptionGroupLocaleID(PriceSettings.PresetGroup), "Presets" },
-                { _settings.GetOptionGroupLocaleID(PriceSettings.RoadTypeGroup), "Road settings" },
-                { _settings.GetOptionGroupLocaleID(PriceSettings.TrackTypeGroup), "Track settings" },
-                { _settings.GetOptionGroupLocaleID(PriceSettings.UtilityTypeGroup), "Utility settings" },
+                { _settings.GetOptionGroupLocaleID(PriceSettings.RoadTypeGroup), "Road multipliers" },
+                { _settings.GetOptionGroupLocaleID(PriceSettings.TrackTypeGroup), "Track multipliers" },
+                { _settings.GetOptionGroupLocaleID(PriceSettings.UtilityTypeGroup), "Utility multipliers" },
                 { _settings.GetOptionGroupLocaleID(PriceSettings.MiscGroup), "Misc" },
 
                 // Prices tab
@@ -50,7 +50,7 @@ namespace PriceAdjuster.Locale
 
                 {
                     _settings.GetOptionLabelLocaleID(nameof(PriceSettings.RoadPriceMultiplier)),
-                    "Road price multiplier"
+                    "Standard roads"
                 },
                 {
                     _settings.GetOptionDescLocaleID(nameof(PriceSettings.RoadPriceMultiplier)),
@@ -58,7 +58,7 @@ namespace PriceAdjuster.Locale
                 },
                 {
                     _settings.GetOptionLabelLocaleID(nameof(PriceSettings.HighwayPriceMultiplier)),
-                    "Highway price multiplier"
+                    "Highways"
                 },
                 {
                     _settings.GetOptionDescLocaleID(nameof(PriceSettings.HighwayPriceMultiplier)),
@@ -66,7 +66,7 @@ namespace PriceAdjuster.Locale
                 },
                 {
                     _settings.GetOptionLabelLocaleID(nameof(PriceSettings.RoundaboutPriceMultiplier)),
-                    "Roundabout price multiplier"
+                    "Roundabouts"
                 },
                 {
                     _settings.GetOptionDescLocaleID(nameof(PriceSettings.RoundaboutPriceMultiplier)),
@@ -74,7 +74,7 @@ namespace PriceAdjuster.Locale
                 },
                 {
                     _settings.GetOptionLabelLocaleID(nameof(PriceSettings.TrainTrackPriceMultiplier)),
-                    "Train track price multiplier"
+                    "Train tracks"
                 },
                 {
                     _settings.GetOptionDescLocaleID(nameof(PriceSettings.TrainTrackPriceMultiplier)),
@@ -82,7 +82,7 @@ namespace PriceAdjuster.Locale
                 },
                 {
                     _settings.GetOptionLabelLocaleID(nameof(PriceSettings.TramTrackPriceMultiplier)),
-                    "Tram track price multiplier"
+                    "Tram tracks"
                 },
                 {
                     _settings.GetOptionDescLocaleID(nameof(PriceSettings.TramTrackPriceMultiplier)),
@@ -90,7 +90,7 @@ namespace PriceAdjuster.Locale
                 },
                 {
                     _settings.GetOptionLabelLocaleID(nameof(PriceSettings.SubwayTrackPriceMultiplier)),
-                    "Subway track price multiplier"
+                    "Subway tracks"
                 },
                 {
                     _settings.GetOptionDescLocaleID(nameof(PriceSettings.SubwayTrackPriceMultiplier)),
@@ -98,7 +98,7 @@ namespace PriceAdjuster.Locale
                 },
                 {
                     _settings.GetOptionLabelLocaleID(nameof(PriceSettings.LowVoltagePriceMultiplier)),
-                    "Low voltage electric cable price multiplier"
+                    "Low voltage cables"
                 },
                 {
                     _settings.GetOptionDescLocaleID(nameof(PriceSettings.LowVoltagePriceMultiplier)),
@@ -106,7 +106,7 @@ namespace PriceAdjuster.Locale
                 },
                 {
                     _settings.GetOptionLabelLocaleID(nameof(PriceSettings.HighVoltagePriceMultiplier)),
-                    "High voltage electric cable price multiplier"
+                    "High voltage cables"
                 },
                 {
                     _settings.GetOptionDescLocaleID(nameof(PriceSettings.HighVoltagePriceMultiplier)),
@@ -114,7 +114,7 @@ namespace PriceAdjuster.Locale
                 },
                 {
                     _settings.GetOptionLabelLocaleID(nameof(PriceSettings.WaterPriceMultiplier)),
-                    "Water pipe price multiplier"
+                    "Water pipes"
                 },
                 {
                     _settings.GetOptionDescLocaleID(nameof(PriceSettings.WaterPriceMultiplier)),
@@ -122,7 +122,7 @@ namespace PriceAdjuster.Locale
                 },
                 {
                     _settings.GetOptionLabelLocaleID(nameof(PriceSettings.SewagePriceMultiplier)),
-                    "Sewage pipe price multiplier"
+                    "Sewage pipes"
                 },
                 {
                     _settings.GetOptionDescLocaleID(nameof(PriceSettings.SewagePriceMultiplier)),
@@ -144,7 +144,7 @@ namespace PriceAdjuster.Locale
                 // Upkeep tab
                 {
                     _settings.GetOptionLabelLocaleID(nameof(PriceSettings.RoadUpkeepMultiplier)),
-                    "Road upkeep multiplier"
+                    "Standard roads"
                 },
                 {
                     _settings.GetOptionDescLocaleID(nameof(PriceSettings.RoadUpkeepMultiplier)),
@@ -152,7 +152,7 @@ namespace PriceAdjuster.Locale
                 },
                 {
                     _settings.GetOptionLabelLocaleID(nameof(PriceSettings.HighwayUpkeepMultiplier)),
-                    "Highway upkeep multiplier"
+                    "Highways"
                 },
                 {
                     _settings.GetOptionDescLocaleID(nameof(PriceSettings.HighwayUpkeepMultiplier)),
@@ -160,7 +160,7 @@ namespace PriceAdjuster.Locale
                 },
                 {
                     _settings.GetOptionLabelLocaleID(nameof(PriceSettings.TrainTrackUpkeepMultiplier)),
-                    "Train track upkeep multiplier"
+                    "Train tracks"
                 },
                 {
                     _settings.GetOptionDescLocaleID(nameof(PriceSettings.TrainTrackUpkeepMultiplier)),
@@ -168,7 +168,7 @@ namespace PriceAdjuster.Locale
                 },
                 {
                     _settings.GetOptionLabelLocaleID(nameof(PriceSettings.TramTrackUpkeepMultiplier)),
-                    "Tram track upkeep multiplier"
+                    "Tram tracks"
                 },
                 {
                     _settings.GetOptionDescLocaleID(nameof(PriceSettings.TramTrackUpkeepMultiplier)),
@@ -176,7 +176,7 @@ namespace PriceAdjuster.Locale
                 },
                 {
                     _settings.GetOptionLabelLocaleID(nameof(PriceSettings.SubwayTrackUpkeepMultiplier)),
-                    "Subway track upkeep multiplier"
+                    "Subway tracks"
                 },
                 {
                     _settings.GetOptionDescLocaleID(nameof(PriceSettings.SubwayTrackUpkeepMultiplier)),
@@ -184,7 +184,7 @@ namespace PriceAdjuster.Locale
                 },
                 {
                     _settings.GetOptionLabelLocaleID(nameof(PriceSettings.LowVoltageUpkeepMultiplier)),
-                    "Low voltage electric cable upkeep multiplier"
+                    "Low voltage cables"
                 },
                 {
                     _settings.GetOptionDescLocaleID(nameof(PriceSettings.LowVoltageUpkeepMultiplier)),
@@ -192,7 +192,7 @@ namespace PriceAdjuster.Locale
                 },
                 {
                     _settings.GetOptionLabelLocaleID(nameof(PriceSettings.HighVoltageUpkeepMultiplier)),
-                    "High voltage electric cable upkeep multiplier"
+                    "High voltage cables"
                 },
                 {
                     _settings.GetOptionDescLocaleID(nameof(PriceSettings.HighVoltageUpkeepMultiplier)),
@@ -200,7 +200,7 @@ namespace PriceAdjuster.Locale
                 },
                 {
                     _settings.GetOptionLabelLocaleID(nameof(PriceSettings.WaterUpkeepMultiplier)),
-                    "Water pipe upkeep multiplier"
+                    "Water pipes"
                 },
                 {
                     _settings.GetOptionDescLocaleID(nameof(PriceSettings.WaterUpkeepMultiplier)),
@@ -208,7 +208,7 @@ namespace PriceAdjuster.Locale
                 },
                 {
                     _settings.GetOptionLabelLocaleID(nameof(PriceSettings.SewageUpkeepMultiplier)),
-                    "Sewage pipe upkeep multiplier"
+                    "Sewage pipes"
                 },
                 {
                     _settings.GetOptionDescLocaleID(nameof(PriceSettings.SewageUpkeepMultiplier)),
