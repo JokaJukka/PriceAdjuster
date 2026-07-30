@@ -7,6 +7,13 @@ using UnityEngine;
 
 namespace PriceAdjuster.Systems.Net.Lookup
 {
+    /// <summary>
+    ///     This class serves as template for modifying the pricing of net compositions by using buffer lookup
+    ///     to find all references to the prefab.
+    ///     If there is component on the composition to identify it by type, use the Composition system.
+    ///
+    ///     These systems will affect the pricing used in the simulation & net building.
+    /// </summary>
     public abstract partial class AbstractNetLookupPricingSystem<T> : GameSystemBase
         where T : unmanaged, IComponentData
     {

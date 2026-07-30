@@ -9,12 +9,13 @@ namespace PriceAdjuster.Systems.Net.Data
 {
     /// <summary>
     ///     This class serves as template for modifying the pricing of networks' prefabs themselves.
-    ///     (the modification is reflected in the game UI, not in the networks & their building themselves)
+    /// 
+    ///     These systems will affect the pricing shown in the game menu (when selecting a network to build).
     /// </summary>
     public abstract partial class AbstractNetDataPricingSystem<T> : GameSystemBase where T : unmanaged, IComponentData
     {
-        protected EntityQuery InitialQuery;
-        protected EntityQuery RecalcQuery;
+        private EntityQuery _initialQuery;
+        private EntityQuery _recalcQuery;
 
         protected abstract float PriceCoefficient(T detailData);
 
@@ -24,7 +25,7 @@ namespace PriceAdjuster.Systems.Net.Data
         {
             base.OnCreate();
 
-            InitialQuery = GetEntityQuery(new EntityQueryDesc
+            _initialQuery = GetEntityQuery(new EntityQueryDesc
             {
                 All = new[]
                 {
@@ -34,7 +35,7 @@ namespace PriceAdjuster.Systems.Net.Data
                 None = new[] { ComponentType.ReadOnly<OriginalPlaceableNetProps>() }
             });
 
-            RecalcQuery = GetEntityQuery(new EntityQueryDesc
+            _recalcQuery = GetEntityQuery(new EntityQueryDesc
             {
                 All = new[]
                 {
@@ -44,7 +45,7 @@ namespace PriceAdjuster.Systems.Net.Data
                 }
             });
 
-            RequireAnyForUpdate(InitialQuery, RecalcQuery);
+            RequireAnyForUpdate(_initialQuery, _recalcQuery);
         }
 
         protected override void OnUpdate()
@@ -55,9 +56,9 @@ namespace PriceAdjuster.Systems.Net.Data
 
         private void InitializeNewPrices()
         {
-            var entities = InitialQuery.ToEntityArray(Allocator.Temp);
-            var entitiesData = InitialQuery.ToComponentDataArray<PlaceableNetData>(Allocator.Temp);
-            var entitiesDetailData = InitialQuery.ToComponentDataArray<T>(Allocator.Temp);
+            var entities = _initialQuery.ToEntityArray(Allocator.Temp);
+            var entitiesData = _initialQuery.ToComponentDataArray<PlaceableNetData>(Allocator.Temp);
+            var entitiesDetailData = _initialQuery.ToComponentDataArray<T>(Allocator.Temp);
 
             if (entitiesData.Length > 0)
                 Mod.log.Info($"Found {entitiesData.Length} {typeof(T)} entities to be initialized!");
@@ -79,10 +80,10 @@ namespace PriceAdjuster.Systems.Net.Data
 
         private void RecalculatePrices()
         {
-            var entities = RecalcQuery.ToEntityArray(Allocator.Temp);
-            var entitiesData = RecalcQuery.ToComponentDataArray<PlaceableNetData>(Allocator.Temp);
-            var entitiesOriginalPrices = RecalcQuery.ToComponentDataArray<OriginalPlaceableNetProps>(Allocator.Temp);
-            var entitiesDetailData = RecalcQuery.ToComponentDataArray<T>(Allocator.Temp);
+            var entities = _recalcQuery.ToEntityArray(Allocator.Temp);
+            var entitiesData = _recalcQuery.ToComponentDataArray<PlaceableNetData>(Allocator.Temp);
+            var entitiesOriginalPrices = _recalcQuery.ToComponentDataArray<OriginalPlaceableNetProps>(Allocator.Temp);
+            var entitiesDetailData = _recalcQuery.ToComponentDataArray<T>(Allocator.Temp);
 
             if (entitiesData.Length > 0)
                 Mod.log.Info($"Found {entitiesData.Length} {typeof(T)} entities to be updated!");

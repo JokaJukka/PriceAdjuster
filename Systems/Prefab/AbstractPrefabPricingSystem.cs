@@ -8,7 +8,7 @@ using UnityEngine;
 namespace PriceAdjuster.Systems.Prefab
 {
     /// <summary>
-    ///     This class serves as template for modifying pricing of prefabs.
+    /// This class serves as template for modifying pricing of prefabs.
     /// </summary>
     public abstract partial class AbstractPrefabPricingSystem<T> : GameSystemBase where T : unmanaged, IComponentData
     {
