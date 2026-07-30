@@ -11,19 +11,17 @@
 Is your city drowning in millions of bucks? Does the game feel like a road painter? Want to change how much you spend on stuff? **Now you can!**
 
 ## Current features
-- adjust pricing of roads &amp; track building!
+- adjust pricing and upkeep of built networks!
     - set prices individually for normal roads and highways
     - set prices individually for train, tram &amp; subway tracks
+    - set prices individually for low/high voltage cables
+    - set prices individually for water/sewage pipes
     - tweak pricing manually or choose from three included presets (Vanilla, Balanced, Realistic)
 - adjust pricing of roundabouts &amp; cul-de-sacs!
-- adjust pricing of road &amp; track upkeep!
-    - set upkeep individually for normal roads and highways
-    - set upkeep individually for train, tram &amp; subway tracks
 - more to come!
 
 ## Planned features
 - custom tunnel/bridge pricing
-- other network pricing
 - landscaping pricing
 
 ## Compatibility note
@@ -32,7 +30,7 @@ This mod should be compatible with any other mods &amp; assets adding/modifying 
 All prices are modified at runtime; when you remove the mod, all prices should go back to vanilla values.
 
 
-Kudos to [u/dorin21](https://www.reddit.com/user/dorin21/) for sourcing a [resourceful dataset](https://www.reddit.com/r/CitiesSkylines2/comments/1p67ptr/adjusted_infrastructure_costs) to base the presets on!
+Kudos to [u/dorin21](https://www.reddit.com/user/dorin21/) for sourcing a [resourceful dataset](https://www.reddit.com/r/CitiesSkylines2/comments/1p67ptr/adjusted_infrastructure_costs) which helped with the preset balancing!
         <!-- @formatter:on -->
     </LongDescription>
     <!--Thumbnail-->
@@ -47,7 +45,7 @@ Kudos to [u/dorin21](https://www.reddit.com/user/dorin21/) for sourcing a [resou
     <!--Link to the forum post where the mod can be discussed-->
     <ForumLink Value=""/>
     <!--Version of the mod-->
-    <ModVersion Value="0.4.2"/>
+    <ModVersion Value="1.0.0"/>
     <!--Recommended version of the base game to use the mod-->
     <GameVersion Value="1.6.*"/>
     <!--Dependency for the mod, can be set multiple times-->
@@ -57,13 +55,15 @@ Kudos to [u/dorin21](https://www.reddit.com/user/dorin21/) for sourcing a [resou
     <!--Change log for new version. Single line or multi line. Supports minimal markdown subset-->
     <ChangeLog>
         <!-- @formatter:off -->
-- proper fix for recalculation of prices after change in mods' settings
-- adjust step &amp; max values of pricing sliders
-- add "Reset custom prices" button to settings
+- added ability to adjust electricity cable prices &amp; upkeep
+- added ability to adjust water and sewage pipe prices &amp; upkeep
+- tidy up settings pages
+- tweak the "Balanced" preset
+- exclude unneeded values from the settings file
         <!-- @formatter:on -->
     </ChangeLog>
     <!--External link, can be set multiple times. supported types are "discord", "github", "youtube", "twitch", "x", "paypal", "patreon", "buymeacoffee", "kofi", "crowdin", "gitlab", "gofundme"-->
     <ExternalLink Type="github" Url="https://github.com/JokaJukka/PriceAdjuster"/>
     <!--Supported values Public, Private, Unlisted-->
-    <AccessLevel Value="Unlisted"/>
+    <AccessLevel Value="Public"/>
 </Publish>
