@@ -96,6 +96,22 @@ namespace PriceAdjuster.Locale
                     "Sets the multiplier of a price of building subway tracks. 1 equals to vanilla game settings."
                 },
                 {
+                    _settings.GetOptionLabelLocaleID(nameof(PriceSettings.LowVoltagePriceMultiplier)),
+                    "Low voltage electric cable price multiplier"
+                },
+                {
+                    _settings.GetOptionDescLocaleID(nameof(PriceSettings.LowVoltagePriceMultiplier)),
+                    "Sets the multiplier of a price of building low voltage electric cables. 1 equals to vanilla game settings."
+                },
+                {
+                    _settings.GetOptionLabelLocaleID(nameof(PriceSettings.HighVoltagePriceMultiplier)),
+                    "High voltage electric cable price multiplier"
+                },
+                {
+                    _settings.GetOptionDescLocaleID(nameof(PriceSettings.HighVoltagePriceMultiplier)),
+                    "Sets the multiplier of a price of building high voltage electric cables. 1 equals to vanilla game settings."
+                },
+                {
                     _settings.GetOptionLabelLocaleID(nameof(PriceSettings.ResetCustomPricesButton)),
                     "Reset custom prices"
                 },
@@ -148,6 +164,22 @@ namespace PriceAdjuster.Locale
                 {
                     _settings.GetOptionDescLocaleID(nameof(PriceSettings.SubwayTrackUpkeepMultiplier)),
                     "Sets the multiplier of a price of maintaining subway tracks. 1 equals to vanilla game settings."
+                },
+                {
+                    _settings.GetOptionLabelLocaleID(nameof(PriceSettings.LowVoltageUpkeepMultiplier)),
+                    "Low voltage electric cable upkeep multiplier"
+                },
+                {
+                    _settings.GetOptionDescLocaleID(nameof(PriceSettings.LowVoltageUpkeepMultiplier)),
+                    "Sets the multiplier of a price of maintaining low voltage electric cables. 1 equals to vanilla game settings."
+                },
+                {
+                    _settings.GetOptionLabelLocaleID(nameof(PriceSettings.HighVoltageUpkeepMultiplier)),
+                    "High voltage electric cable upkeep multiplier"
+                },
+                {
+                    _settings.GetOptionDescLocaleID(nameof(PriceSettings.HighVoltageUpkeepMultiplier)),
+                    "Sets the multiplier of a price of maintaining high voltage electric cables. 1 equals to vanilla game settings."
                 },
 
                 // Advanced tab
