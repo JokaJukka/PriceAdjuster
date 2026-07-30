@@ -6,7 +6,7 @@ namespace PriceAdjuster.Settings
 {
     [FileLocation("ModsSettings/PriceAdjuster/PriceAdjuster")]
     [SettingsUITabOrder(PricesTab, UpkeepTab, AdvancedTab)]
-    [SettingsUIGroupOrder(PresetGroup, RoadTypeGroup, TrackTypeGroup, MiscGroup)]
+    [SettingsUIGroupOrder(PresetGroup, RoadTypeGroup, TrackTypeGroup, UtilityTypeGroup, MiscGroup)]
     [SettingsUIShowGroupName]
     public sealed partial class PriceSettings : ModSetting
     {
@@ -17,16 +17,14 @@ namespace PriceAdjuster.Settings
         public const string PresetGroup = "Presets";
         public const string RoadTypeGroup = "Road settings";
         public const string TrackTypeGroup = "Track settings";
+        public const string UtilityTypeGroup = "Utility settings";
         public const string MiscGroup = "Misc";
 
         [SettingsUIHidden] public bool HasSeenWelcome { get; set; } = false;
 
         public PriceSettings(IMod mod) : base(mod)
         {
-            onSettingsApplied += setting =>
-            {
-                Mod.log.Warn(setting);
-            };
+            onSettingsApplied += setting => { Mod.log.Warn(setting); };
         }
 
         public override void Apply()

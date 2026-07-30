@@ -19,6 +19,8 @@ namespace PriceAdjuster.Settings
         [SettingsUIHidden] public float CustomTrainTrackPriceMultiplier = 1f;
         [SettingsUIHidden] public float CustomTramTrackPriceMultiplier = 1f;
         [SettingsUIHidden] public float CustomSubwayTrackPriceMultiplier = 1f;
+        [SettingsUIHidden] public float CustomLowVoltagePriceMultiplier = 1f;
+        [SettingsUIHidden] public float CustomHighVoltagePriceMultiplier = 1f;
 
         [SettingsUISection(PricesTab, PresetGroup)]
         public PresetsEnum Preset { get; set; }
@@ -135,6 +137,44 @@ namespace PriceAdjuster.Settings
                 };
             }
             set => CustomSubwayTrackPriceMultiplier = value;
+        }
+
+        [Colossal.Json.Exclude]
+        [SettingsUISlider(min = 0.5f, max = 25f, step = 0.5f, unit = Unit.kFloatTwoFractions)]
+        [SettingsUISection(PricesTab, UtilityTypeGroup)]
+        [SettingsUIDisableByCondition(typeof(PriceSettings), nameof(IsNotCustomPreset))]
+        public float LowVoltagePriceMultiplier
+        {
+            get
+            {
+                return Preset switch
+                {
+                    PresetsEnum.Vanilla => 1f,
+                    PresetsEnum.Balanced => 8f,
+                    PresetsEnum.Realistic => 20f,
+                    _ => CustomLowVoltagePriceMultiplier
+                };
+            }
+            set => CustomLowVoltagePriceMultiplier = value;
+        }
+
+        [Colossal.Json.Exclude]
+        [SettingsUISlider(min = 0.5f, max = 25f, step = 0.5f, unit = Unit.kFloatTwoFractions)]
+        [SettingsUISection(PricesTab, UtilityTypeGroup)]
+        [SettingsUIDisableByCondition(typeof(PriceSettings), nameof(IsNotCustomPreset))]
+        public float HighVoltagePriceMultiplier
+        {
+            get
+            {
+                return Preset switch
+                {
+                    PresetsEnum.Vanilla => 1f,
+                    PresetsEnum.Balanced => 8f,
+                    PresetsEnum.Realistic => 20f,
+                    _ => CustomHighVoltagePriceMultiplier
+                };
+            }
+            set => CustomHighVoltagePriceMultiplier = value;
         }
 
         [Colossal.Json.Exclude]
