@@ -21,6 +21,8 @@ namespace PriceAdjuster.Settings
         [SettingsUIHidden] public float CustomSubwayTrackPriceMultiplier = 1f;
         [SettingsUIHidden] public float CustomLowVoltagePriceMultiplier = 1f;
         [SettingsUIHidden] public float CustomHighVoltagePriceMultiplier = 1f;
+        [SettingsUIHidden] public float CustomWaterPriceMultiplier = 1f;
+        [SettingsUIHidden] public float CustomSewagePriceMultiplier = 1f;
 
         [SettingsUISection(PricesTab, PresetGroup)]
         public PresetsEnum Preset { get; set; }
@@ -178,6 +180,44 @@ namespace PriceAdjuster.Settings
         }
 
         [Colossal.Json.Exclude]
+        [SettingsUISlider(min = 0.5f, max = 25f, step = 0.5f, unit = Unit.kFloatTwoFractions)]
+        [SettingsUISection(PricesTab, UtilityTypeGroup)]
+        [SettingsUIDisableByCondition(typeof(PriceSettings), nameof(IsNotCustomPreset))]
+        public float WaterPriceMultiplier
+        {
+            get
+            {
+                return Preset switch
+                {
+                    PresetsEnum.Vanilla => 1f,
+                    PresetsEnum.Balanced => 3f,
+                    PresetsEnum.Realistic => 8f,
+                    _ => CustomWaterPriceMultiplier
+                };
+            }
+            set => CustomWaterPriceMultiplier = value;
+        }
+
+        [Colossal.Json.Exclude]
+        [SettingsUISlider(min = 0.5f, max = 25f, step = 0.5f, unit = Unit.kFloatTwoFractions)]
+        [SettingsUISection(PricesTab, UtilityTypeGroup)]
+        [SettingsUIDisableByCondition(typeof(PriceSettings), nameof(IsNotCustomPreset))]
+        public float SewagePriceMultiplier
+        {
+            get
+            {
+                return Preset switch
+                {
+                    PresetsEnum.Vanilla => 1f,
+                    PresetsEnum.Balanced => 3f,
+                    PresetsEnum.Realistic => 8f,
+                    _ => CustomSewagePriceMultiplier
+                };
+            }
+            set => CustomSewagePriceMultiplier = value;
+        }
+
+        [Colossal.Json.Exclude]
         [SettingsUISection(PricesTab, MiscGroup)]
         [SettingsUIButton]
         [SettingsUIConfirmation]
@@ -209,6 +249,8 @@ namespace PriceAdjuster.Settings
             CustomTrainTrackPriceMultiplier = 1f;
             CustomTramTrackPriceMultiplier = 1f;
             CustomSubwayTrackPriceMultiplier = 1f;
+            CustomWaterPriceMultiplier = 1f;
+            CustomSewagePriceMultiplier = 1f;
         }
     }
 }

@@ -45,10 +45,12 @@ namespace PriceAdjuster
             updateSystem.UpdateAt<RoadCompositionPricingSystem>(SystemUpdatePhase.Modification1);
             updateSystem.UpdateAt<TrackCompositionPricingSystem>(SystemUpdatePhase.Modification1);
             updateSystem.UpdateAt<ElectricityLookupPricingSystem>(SystemUpdatePhase.Modification1);
+            updateSystem.UpdateAt<WaterLookupPricingSystem>(SystemUpdatePhase.Modification1);
             
             updateSystem.UpdateAt<ElectricityConnectionDataPricingSystem>(SystemUpdatePhase.Modification1);
             updateSystem.UpdateAt<RoadDataPricingSystem>(SystemUpdatePhase.Modification1);
             updateSystem.UpdateAt<TrackDataPricingSystem>(SystemUpdatePhase.Modification1);
+            updateSystem.UpdateAt<WaterPipeConnectionDataPricingSystem>(SystemUpdatePhase.Modification1);
 
             // Interchange UI updates (must be after net logic systems to use adjusted PlaceableNetComposition)
             updateSystem.UpdateAt<UISubnetPricingSystem>(SystemUpdatePhase.Modification2);

@@ -113,6 +113,22 @@ namespace PriceAdjuster.Locale
                     "Sets the multiplier of a price of building high voltage electric cables. 1 equals to vanilla game settings."
                 },
                 {
+                    _settings.GetOptionLabelLocaleID(nameof(PriceSettings.WaterPriceMultiplier)),
+                    "Water pipe price multiplier"
+                },
+                {
+                    _settings.GetOptionDescLocaleID(nameof(PriceSettings.WaterPriceMultiplier)),
+                    "Sets the multiplier of a price of building water pipes. 1 equals to vanilla game settings."
+                },
+                {
+                    _settings.GetOptionLabelLocaleID(nameof(PriceSettings.SewagePriceMultiplier)),
+                    "Sewage pipe price multiplier"
+                },
+                {
+                    _settings.GetOptionDescLocaleID(nameof(PriceSettings.SewagePriceMultiplier)),
+                    "Sets the multiplier of a price of building sewage pipes. 1 equals to vanilla game settings."
+                },
+                {
                     _settings.GetOptionLabelLocaleID(nameof(PriceSettings.ResetCustomPricesButton)),
                     "Reset custom prices"
                 },
@@ -181,6 +197,22 @@ namespace PriceAdjuster.Locale
                 {
                     _settings.GetOptionDescLocaleID(nameof(PriceSettings.HighVoltageUpkeepMultiplier)),
                     "Sets the multiplier of a price of maintaining high voltage electric cables. 1 equals to vanilla game settings."
+                },
+                {
+                    _settings.GetOptionLabelLocaleID(nameof(PriceSettings.WaterUpkeepMultiplier)),
+                    "Water pipe upkeep multiplier"
+                },
+                {
+                    _settings.GetOptionDescLocaleID(nameof(PriceSettings.WaterUpkeepMultiplier)),
+                    "Sets the multiplier of a price of maintaining water pipes. 1 equals to vanilla game settings."
+                },
+                {
+                    _settings.GetOptionLabelLocaleID(nameof(PriceSettings.SewageUpkeepMultiplier)),
+                    "Sewage pipe upkeep multiplier"
+                },
+                {
+                    _settings.GetOptionDescLocaleID(nameof(PriceSettings.SewageUpkeepMultiplier)),
+                    "Sets the multiplier of a price of maintaining sewage pipes. 1 equals to vanilla game settings."
                 },
 
                 // Advanced tab

@@ -37,6 +37,14 @@ namespace PriceAdjuster.Settings
         [SettingsUISection(UpkeepTab, UtilityTypeGroup)]
         public float HighVoltageUpkeepMultiplier { get; set; } = 1f;
 
+        [SettingsUISlider(min = 0.5f, max = 5f, step = 0.25f, unit = Unit.kFloatTwoFractions)]
+        [SettingsUISection(UpkeepTab, UtilityTypeGroup)]
+        public float WaterUpkeepMultiplier { get; set; } = 1f;
+
+        [SettingsUISlider(min = 0.5f, max = 5f, step = 0.25f, unit = Unit.kFloatTwoFractions)]
+        [SettingsUISection(UpkeepTab, UtilityTypeGroup)]
+        public float SewageUpkeepMultiplier { get; set; } = 1f;
+
         private void ResetUpkeep()
         {
             RoadUpkeepMultiplier = 1f;
@@ -46,6 +54,8 @@ namespace PriceAdjuster.Settings
             SubwayTrackUpkeepMultiplier = 1f;
             LowVoltageUpkeepMultiplier = 1f;
             HighVoltageUpkeepMultiplier = 1f;
+            WaterUpkeepMultiplier = 1f;
+            SewageUpkeepMultiplier = 1f;
         }
     }
 }
