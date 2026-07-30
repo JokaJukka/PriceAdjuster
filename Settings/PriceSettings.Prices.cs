@@ -150,8 +150,8 @@ namespace PriceAdjuster.Settings
                 return Preset switch
                 {
                     PresetsEnum.Vanilla => 1f,
-                    PresetsEnum.Balanced => 8f,
-                    PresetsEnum.Realistic => 20f,
+                    PresetsEnum.Balanced => 4f,
+                    PresetsEnum.Realistic => 10f,
                     _ => CustomLowVoltagePriceMultiplier
                 };
             }
@@ -169,8 +169,8 @@ namespace PriceAdjuster.Settings
                 return Preset switch
                 {
                     PresetsEnum.Vanilla => 1f,
-                    PresetsEnum.Balanced => 8f,
-                    PresetsEnum.Realistic => 20f,
+                    PresetsEnum.Balanced => 6f,
+                    PresetsEnum.Realistic => 15f,
                     _ => CustomHighVoltagePriceMultiplier
                 };
             }
