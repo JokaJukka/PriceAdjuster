@@ -19,8 +19,8 @@ namespace PriceAdjuster.Systems.Net.Data
         {
             return detailData.m_Voltage switch
             {
-                ElectricityConnection.Voltage.Low => Mod.Settings.LowVoltagePriceMultiplier,
-                ElectricityConnection.Voltage.High => Mod.Settings.HighVoltagePriceMultiplier,
+                ElectricityConnection.Voltage.Low => Mod.Settings.LowVoltageUpkeepMultiplier,
+                ElectricityConnection.Voltage.High => Mod.Settings.HighVoltageUpkeepMultiplier,
                 _ => 1f
             };
         }
