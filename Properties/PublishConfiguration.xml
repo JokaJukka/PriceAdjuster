@@ -34,7 +34,7 @@ Kudos to [u/dorin21](https://www.reddit.com/user/dorin21/) for sourcing a [resou
         <!-- @formatter:on -->
     </LongDescription>
     <!--Thumbnail-->
-    <Thumbnail Value="Properties/Thumbnail.png"/>
+    <Thumbnail Value="Properties/icon.png"/>
     <!--Screenshot, can be set multiple times-->
     <Screenshot Value="Screenshots/UI.jpg"/>
     <Screenshot Value="Screenshots/Building.jpg"/>
