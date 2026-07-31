@@ -1,6 +1,7 @@
 # PriceAdjuster
 
-Cities Skylines II mod that adjusts road, track, and prefab construction costs and upkeep via configurable multipliers.
+Cities Skylines II mod that adjusts road, track, utility, and prefab construction costs and upkeep via configurable
+multipliers.
 
 <img src="./Screenshots/Building.jpg" alt="In-game screenshot of building" width="600">
 <img src="./Screenshots/UI.jpg" alt="In-game screenshot of UI" width="600">
@@ -27,12 +28,19 @@ The same applies when publishing the mod to PDX mods.
 CS2 uses for networks separate ECS components for simulation/building data and UI display data. The mod mirrors this
 logic across both:
 
-- **Net logic systems** modify `PlaceableNetComposition` -- the component backing actual in-game network costs (
-  `m_ConstructionCost`, `m_UpkeepCost`).
-- **Net UI systems** modify `PlaceableNetData` -- the component shown in build menus and info panels (
-  `m_DefaultConstructionCost`, `m_DefaultUpkeepCost`).
+- **Net logic systems** modify `PlaceableNetComposition` -- the component backing actual in-game network costs
+  (`m_ConstructionCost`, `m_UpkeepCost`). This side comes in two flavors depending on how a network type is identified:
+  - **Composition systems** (`AbstractNetCompositionPricingSystem<T>`) are used for types whose composition carries an
+    identifying component: `RoadComposition` distinguishes highways, `TrackComposition` distinguishes train/tram/subway.
+    They directly query entities with `PlaceableNetComposition` plus the identifying component.
+  - **Lookup systems** (`AbstractNetLookupPricingSystem<T>`) are used for types with no distinguishing composition
+    component, such as electricity cables and water/sewage pipes. They query prefab entities carrying the detail
+    component (`ElectricityConnectionData`, `WaterPipeConnectionData`) and walk their `NetGeometryComposition` buffers
+    to find and update every referencing composition.
+- **Net UI systems** (`AbstractNetDataPricingSystem<T>`) modify `PlaceableNetData` -- the component shown in build
+  menus and info panels (`m_DefaultConstructionCost`, `m_DefaultUpkeepCost`).
 
-Both system pairs use identical classification logic and multiplier application.
+All system pairs use identical classification logic and multiplier application.
 
 ### Prefab pricing system
 
@@ -44,6 +52,16 @@ pricing system:
 
 This system uses the same non-destructive snapshot and deferred recalculation approach as the net systems.
 
+### Interchange subnet pricing
+
+Pre-made interchanges are placeable prefabs built out of subnet segments (a `SubNet` buffer), and their build-menu
+price is derived from those segments. `UISubnetPricingSystem` handles them: it computes a length-weighted average of the
+segment price coefficients (current vs original `PlaceableNetData.m_DefaultConstructionCost` of each subnet prefab) and
+applies it to the interchange's original `PlaceableObjectData.m_ConstructionCost`.
+
+The system runs in `Modification2`, after the net logic systems, so the coefficients reflect the already-adjusted subnet
+prices. Interchanges get their own `OriginalPlaceableNetProps` snapshot and take part in the deferred recalculation.
+
 ### Non-destructive modification
 
 When the mod first encounters a network or prefab entity, it snapshots the original `m_ConstructionCost` and `m_UpkeepCost` into
@@ -53,9 +71,11 @@ with their original values intact since the mod never persists changes to disk.
 
 ### Deferred recalculation
 
-When a user changes a multiplier at runtime, `Mod.SchedulePriceRecalculation()` queries all entities with
-`OriginalPlaceableNetProps` and stamps a `ScheduledPriceRecalculation` tag on each. The pricing systems pick these up on
-their next update tick and recompute from the saved originals.
+When a user changes a multiplier at runtime, `Mod.SchedulePriceRecalculation()` arms a debounced timer (one second)
+that `RecalculationSchedulerSystem` checks on its next tick. Once armed, the scheduler queries all entities with
+`OriginalPlaceableNetProps` and stamps a `ScheduledPriceRecalculation` tag on each. The pricing systems pick these tags
+up on their next update tick and recompute from the saved originals. The same path is triggered by the "Force
+recalculate all prices" button in the Advanced settings tab.
 
 ### Presets
 
@@ -71,6 +91,9 @@ are hidden and the preset's values are applied directly. Switching to `Custom` e
 sliders.
 
 Upkeep multipliers have no presets and are always individually adjustable.
+
+On first load (until dismissed), `WelcomePopupSystem` shows a dialog offering to apply the "Balanced" or "Realistic"
+preset or keep the base game settings. The choice is remembered via the `HasSeenWelcome` setting.
 
 ## Localization
 
@@ -100,13 +123,17 @@ To add a new language, create a class implementing `IDictionarySource` with tran
 | Component                 | Namespace      | Fields                                                                                 | Usage                                                                                                                                             |
 |---------------------------|----------------|----------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------|
 | `PlaceableNetComposition` | `Game.Prefabs` | `m_ConstructionCost` (uint), `m_UpkeepCost` (float)                                    | **Modified.** Simulation-side network cost data.                                                                                                  |
-| `PlaceableNetData`        | `Game.Prefabs` | `m_DefaultConstructionCost` (uint), `m_DefaultUpkeepCost` (float), `m_SetUpgradeFlags` | **Modified** (cost fields) / **Read** (flags). UI-side network cost and metadata.                                                                 |
-| `PlaceableObjectData`     | `Game.Prefabs` | `m_ConstructionCost` (uint)                                                            | **Modified.** Prefab construction cost data. Used by the prefab pricing system for roundabouts and cul-de-sacs.                                   |
+| `PlaceableNetData`        | `Game.Prefabs` | `m_DefaultConstructionCost` (uint), `m_DefaultUpkeepCost` (float)                      | **Modified.** UI-side network cost data; original cost also read for subnet coefficients.                                                          |
+| `PlaceableObjectData`     | `Game.Prefabs` | `m_ConstructionCost` (uint)                                                            | **Modified.** Prefab construction cost data. Used by the prefab pricing system (roundabouts/cul-de-sacs) and `UISubnetPricingSystem` (interchanges).|
 | `NetObjectData`           | `Game.Prefabs` | `m_CompositionFlags`                                                                   | **Read.** `CompositionFlags.General.Roundabout` distinguishes roundabouts/cul-de-sacs from other prefabs.                                         |
 | `RoadComposition`         | `Game.Prefabs` | `m_Flags`                                                                              | **Read.** `RoadFlags.UseHighwayRules` distinguishes highways from regular roads.                                                                  |
 | `TrackComposition`        | `Game.Prefabs` | `m_TrackType`                                                                          | **Read.** `TrackTypes` enum distinguishes train/tram/subway.                                                                                      |
 | `RoadData`                | `Game.Prefabs` | `m_Flags`                                                                              | **Read.** UI-side equivalent of `RoadComposition` for the same highway check.                                                                     |
 | `TrackData`               | `Game.Net`     | `m_TrackType`                                                                          | **Read.** UI-side equivalent of `TrackComposition` for track type checks.                                                                         |
+| `ElectricityConnectionData`| `Game.Prefabs` | `m_Voltage`                                                                            | **Read.** `ElectricityConnection.Voltage` distinguishes low/high voltage cables.                                                                  |
+| `WaterPipeConnectionData` | `Game.Prefabs` | `m_FreshCapacity`, `m_SewageCapacity`                                                  | **Read.** Capacity fields distinguish water, sewage, and combined pipes; combined pipes use the average of both multipliers.                       |
+| `NetGeometryComposition`  | `Game.Prefabs` | `m_Composition`                                                                        | **Read (buffer).** Compositions referencing a prefab; walked by the lookup systems to reach `PlaceableNetComposition` entities.                    |
+| `SubNet`                  | `Game.Prefabs` | `m_Prefab`, `m_Curve`                                                                  | **Read (buffer).** Subnet segments of pre-made interchanges; used by `UISubnetPricingSystem` for length-weighted pricing.                          |
 
 ### Custom components (added by mod)
 
