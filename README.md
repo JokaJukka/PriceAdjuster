@@ -6,6 +6,15 @@ multipliers.
 <img src="./Screenshots/Building.jpg" alt="In-game screenshot of building" width="600">
 <img src="./Screenshots/UI.jpg" alt="In-game screenshot of UI" width="600">
 
+## AI Disclaimer
+
+As there is a general lack of documentation for CS2 modding, the OpenCode Big Pickle LLM model was used for general
+research and decompilation of the game’s DLL files, as well as for updating the documentation and performing minor
+refactoring.
+
+Note, though, that this is not your average AI-slop mod. I’m an experienced developer, and I use the tools I’m given
+cautiously and with responsibility. No vibe-coding here!
+
 ## Building the mod
 
 Targets .NET Framework 4.8. Requires the CS2 modding toolchain environment variables to be set.
