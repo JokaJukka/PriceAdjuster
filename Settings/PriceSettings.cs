@@ -25,7 +25,6 @@ namespace PriceAdjuster.Settings
 
         public PriceSettings(IMod mod) : base(mod)
         {
-            onSettingsApplied += setting => { Mod.log.Warn(setting); };
         }
 
         public override void Apply()
