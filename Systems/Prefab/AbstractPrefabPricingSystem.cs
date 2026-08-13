@@ -68,7 +68,7 @@ namespace PriceAdjuster.Systems.Prefab
             var newPrice = originalPlaceableValues.OriginalPrice * PriceCoefficient(entityData, detailData);
             entityData.m_ConstructionCost = (uint)Mathf.Clamp(newPrice, 0, uint.MaxValue);
 
-            Mod.log.Debug($"Price: {originalPlaceableValues.OriginalPrice} -> {newPrice}");
+            Mod.LOG.Debug($"Price: {originalPlaceableValues.OriginalPrice} -> {newPrice}");
 
             return entityData;
         }

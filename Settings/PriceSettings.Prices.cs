@@ -1,4 +1,5 @@
-﻿using Game.Settings;
+﻿using Colossal.Json;
+using Game.Settings;
 using Game.UI;
 
 namespace PriceAdjuster.Settings
@@ -13,21 +14,21 @@ namespace PriceAdjuster.Settings
             Custom
         }
 
-        [SettingsUIHidden] protected float CustomRoadPriceMultiplier = 1f;
-        [SettingsUIHidden] protected float CustomHighwayPriceMultiplier = 1f;
-        [SettingsUIHidden] protected float CustomRoundaboutPriceMultiplier = 1f;
-        [SettingsUIHidden] protected float CustomTrainTrackPriceMultiplier = 1f;
-        [SettingsUIHidden] protected float CustomTramTrackPriceMultiplier = 1f;
-        [SettingsUIHidden] protected float CustomSubwayTrackPriceMultiplier = 1f;
-        [SettingsUIHidden] protected float CustomLowVoltagePriceMultiplier = 1f;
-        [SettingsUIHidden] protected float CustomHighVoltagePriceMultiplier = 1f;
-        [SettingsUIHidden] protected float CustomWaterPriceMultiplier = 1f;
-        [SettingsUIHidden] protected float CustomSewagePriceMultiplier = 1f;
+        [SettingsUIHidden] public float CustomRoadPriceMultiplier = 1f;
+        [SettingsUIHidden] public float CustomHighwayPriceMultiplier = 1f;
+        [SettingsUIHidden] public float CustomRoundaboutPriceMultiplier = 1f;
+        [SettingsUIHidden] public float CustomTrainTrackPriceMultiplier = 1f;
+        [SettingsUIHidden] public float CustomTramTrackPriceMultiplier = 1f;
+        [SettingsUIHidden] public float CustomSubwayTrackPriceMultiplier = 1f;
+        [SettingsUIHidden] public float CustomLowVoltagePriceMultiplier = 1f;
+        [SettingsUIHidden] public float CustomHighVoltagePriceMultiplier = 1f;
+        [SettingsUIHidden] public float CustomWaterPriceMultiplier = 1f;
+        [SettingsUIHidden] public float CustomSewagePriceMultiplier = 1f;
 
         [SettingsUISection(PricesTab, PresetGroup)]
         public PresetsEnum Preset { get; set; }
 
-        [Colossal.Json.Exclude]
+        [Exclude]
         [SettingsUISlider(min = 0.5f, max = 25f, step = 0.5f, unit = Unit.kFloatTwoFractions)]
         [SettingsUISection(PricesTab, RoadTypeGroup)]
         [SettingsUIDisableByCondition(typeof(PriceSettings), nameof(IsNotCustomPreset))]
@@ -46,7 +47,7 @@ namespace PriceAdjuster.Settings
             set => CustomRoadPriceMultiplier = value;
         }
 
-        [Colossal.Json.Exclude]
+        [Exclude]
         [SettingsUISlider(min = 0.5f, max = 25f, step = 0.5f, unit = Unit.kFloatTwoFractions)]
         [SettingsUISection(PricesTab, RoadTypeGroup)]
         [SettingsUIDisableByCondition(typeof(PriceSettings), nameof(IsNotCustomPreset))]
@@ -65,7 +66,7 @@ namespace PriceAdjuster.Settings
             set => CustomHighwayPriceMultiplier = value;
         }
 
-        [Colossal.Json.Exclude]
+        [Exclude]
         [SettingsUISlider(min = 0.5f, max = 25f, step = 0.5f, unit = Unit.kFloatTwoFractions)]
         [SettingsUISection(PricesTab, RoadTypeGroup)]
         [SettingsUIDisableByCondition(typeof(PriceSettings), nameof(IsNotCustomPreset))]
@@ -84,7 +85,7 @@ namespace PriceAdjuster.Settings
             set => CustomRoundaboutPriceMultiplier = value;
         }
 
-        [Colossal.Json.Exclude]
+        [Exclude]
         [SettingsUISlider(min = 0.5f, max = 25f, step = 0.5f, unit = Unit.kFloatTwoFractions)]
         [SettingsUISection(PricesTab, TrackTypeGroup)]
         [SettingsUIDisableByCondition(typeof(PriceSettings), nameof(IsNotCustomPreset))]
@@ -103,7 +104,7 @@ namespace PriceAdjuster.Settings
             set => CustomTrainTrackPriceMultiplier = value;
         }
 
-        [Colossal.Json.Exclude]
+        [Exclude]
         [SettingsUISlider(min = 0.5f, max = 25f, step = 0.5f, unit = Unit.kFloatTwoFractions)]
         [SettingsUISection(PricesTab, TrackTypeGroup)]
         [SettingsUIDisableByCondition(typeof(PriceSettings), nameof(IsNotCustomPreset))]
@@ -122,7 +123,7 @@ namespace PriceAdjuster.Settings
             set => CustomTramTrackPriceMultiplier = value;
         }
 
-        [Colossal.Json.Exclude]
+        [Exclude]
         [SettingsUISlider(min = 0.5f, max = 25f, step = 0.5f, unit = Unit.kFloatTwoFractions)]
         [SettingsUISection(PricesTab, TrackTypeGroup)]
         [SettingsUIDisableByCondition(typeof(PriceSettings), nameof(IsNotCustomPreset))]
@@ -141,7 +142,7 @@ namespace PriceAdjuster.Settings
             set => CustomSubwayTrackPriceMultiplier = value;
         }
 
-        [Colossal.Json.Exclude]
+        [Exclude]
         [SettingsUISlider(min = 0.5f, max = 25f, step = 0.5f, unit = Unit.kFloatTwoFractions)]
         [SettingsUISection(PricesTab, UtilityTypeGroup)]
         [SettingsUIDisableByCondition(typeof(PriceSettings), nameof(IsNotCustomPreset))]
@@ -160,7 +161,7 @@ namespace PriceAdjuster.Settings
             set => CustomLowVoltagePriceMultiplier = value;
         }
 
-        [Colossal.Json.Exclude]
+        [Exclude]
         [SettingsUISlider(min = 0.5f, max = 25f, step = 0.5f, unit = Unit.kFloatTwoFractions)]
         [SettingsUISection(PricesTab, UtilityTypeGroup)]
         [SettingsUIDisableByCondition(typeof(PriceSettings), nameof(IsNotCustomPreset))]
@@ -179,7 +180,7 @@ namespace PriceAdjuster.Settings
             set => CustomHighVoltagePriceMultiplier = value;
         }
 
-        [Colossal.Json.Exclude]
+        [Exclude]
         [SettingsUISlider(min = 0.5f, max = 25f, step = 0.5f, unit = Unit.kFloatTwoFractions)]
         [SettingsUISection(PricesTab, UtilityTypeGroup)]
         [SettingsUIDisableByCondition(typeof(PriceSettings), nameof(IsNotCustomPreset))]
@@ -198,7 +199,7 @@ namespace PriceAdjuster.Settings
             set => CustomWaterPriceMultiplier = value;
         }
 
-        [Colossal.Json.Exclude]
+        [Exclude]
         [SettingsUISlider(min = 0.5f, max = 25f, step = 0.5f, unit = Unit.kFloatTwoFractions)]
         [SettingsUISection(PricesTab, UtilityTypeGroup)]
         [SettingsUIDisableByCondition(typeof(PriceSettings), nameof(IsNotCustomPreset))]
@@ -217,7 +218,7 @@ namespace PriceAdjuster.Settings
             set => CustomSewagePriceMultiplier = value;
         }
 
-        [Colossal.Json.Exclude]
+        [Exclude]
         [SettingsUISection(PricesTab, MiscGroup)]
         [SettingsUIButton]
         [SettingsUIConfirmation]

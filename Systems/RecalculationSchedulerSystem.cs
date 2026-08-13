@@ -31,7 +31,7 @@ namespace PriceAdjuster.Systems
             var entities = _query.ToEntityArray(Allocator.Temp);
 
             if (entities.Length > 0)
-                Mod.log.Info($"Recalculating prices for {entities.Length} entities!");
+                Mod.LOG.Info($"Recalculating prices for {entities.Length} entities!");
 
             foreach (var entity in entities) EntityManager.AddComponent<ScheduledPriceRecalculation>(entity);
 

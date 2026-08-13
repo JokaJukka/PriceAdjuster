@@ -21,7 +21,7 @@ namespace PriceAdjuster.Settings
         public const string UtilityTypeGroup = "Utility settings";
         public const string MiscGroup = "Misc";
 
-        [SettingsUIHidden] public bool HasSeenWelcome { get; set; } = false;
+        [SettingsUIHidden] public bool HasSeenWelcome { get; set; }
 
         public PriceSettings(IMod mod) : base(mod)
         {

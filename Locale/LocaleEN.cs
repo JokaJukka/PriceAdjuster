@@ -5,11 +5,11 @@ using PriceAdjuster.Systems;
 
 namespace PriceAdjuster.Locale
 {
-    public class LocaleEN : IDictionarySource
+    public class LocaleEn : IDictionarySource
     {
         private readonly PriceSettings _settings;
 
-        public LocaleEN(PriceSettings settings)
+        public LocaleEn(PriceSettings settings)
         {
             _settings = settings;
         }

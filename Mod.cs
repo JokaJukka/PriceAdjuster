@@ -17,7 +17,7 @@ namespace PriceAdjuster
 {
     public class Mod : IMod
     {
-        public static ILog log = LogManager.GetLogger($"{nameof(PriceAdjuster)}.{nameof(Mod)}")
+        public static readonly ILog LOG = LogManager.GetLogger($"{nameof(PriceAdjuster)}.{nameof(Mod)}")
             .SetShowsErrorsInUI(false);
 
         public static float ScheduledRecalculationTime { get; private set; } = -1f;
@@ -27,11 +27,11 @@ namespace PriceAdjuster
         public void OnLoad(UpdateSystem updateSystem)
         {
             if (GameManager.instance.modManager.TryGetExecutableAsset(this, out var asset))
-                log.Info($"Current mod asset at {asset.path}");
+                LOG.Info($"Current mod asset at {asset.path}");
 
             Settings = new PriceSettings(this);
             Settings.RegisterInOptionsUI();
-            GameManager.instance.localizationManager.AddSource("en-US", new LocaleEN(Settings));
+            GameManager.instance.localizationManager.AddSource("en-US", new LocaleEn(Settings));
 
             AssetDatabase.global.LoadSettings(nameof(PriceAdjuster), Settings);
 
@@ -46,7 +46,7 @@ namespace PriceAdjuster
             updateSystem.UpdateAt<TrackCompositionPricingSystem>(SystemUpdatePhase.Modification1);
             updateSystem.UpdateAt<ElectricityLookupPricingSystem>(SystemUpdatePhase.Modification1);
             updateSystem.UpdateAt<WaterLookupPricingSystem>(SystemUpdatePhase.Modification1);
-            
+
             updateSystem.UpdateAt<ElectricityConnectionDataPricingSystem>(SystemUpdatePhase.Modification1);
             updateSystem.UpdateAt<RoadDataPricingSystem>(SystemUpdatePhase.Modification1);
             updateSystem.UpdateAt<TrackDataPricingSystem>(SystemUpdatePhase.Modification1);
@@ -61,7 +61,7 @@ namespace PriceAdjuster
 
         public void OnDispose()
         {
-            log.Info(nameof(OnDispose));
+            LOG.Info(nameof(OnDispose));
             if (Settings != null)
             {
                 Settings.UnregisterInOptionsUI();
@@ -72,7 +72,7 @@ namespace PriceAdjuster
         public static void SchedulePriceRecalculation()
         {
             ScheduledRecalculationTime = Time.unscaledTime + 1f;
-            log.Debug($"Scheduled recalc at time {ScheduledRecalculationTime}");
+            LOG.Debug($"Scheduled recalc at time {ScheduledRecalculationTime}");
         }
     }
 }

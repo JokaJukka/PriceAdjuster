@@ -17,8 +17,8 @@ namespace PriceAdjuster.Systems.Net.Lookup
     public abstract partial class AbstractNetLookupPricingSystem<T> : GameSystemBase
         where T : unmanaged, IComponentData
     {
-        private EntityQuery m_PrefabQuery;
-        private BufferLookup<NetGeometryComposition> m_GeometryCompositions;
+        private EntityQuery _prefabQuery;
+        private BufferLookup<NetGeometryComposition> _compositionLookup;
 
         protected abstract float PriceCoefficient(T detailData);
 
@@ -28,32 +28,32 @@ namespace PriceAdjuster.Systems.Net.Lookup
         {
             base.OnCreate();
 
-            m_PrefabQuery = GetEntityQuery(
+            _prefabQuery = GetEntityQuery(
                 ComponentType.ReadOnly<T>(),
                 ComponentType.ReadOnly<NetGeometryComposition>()
             );
 
-            m_GeometryCompositions = GetBufferLookup<NetGeometryComposition>(true);
+            _compositionLookup = GetBufferLookup<NetGeometryComposition>(true);
 
-            RequireAnyForUpdate(m_PrefabQuery);
+            RequireAnyForUpdate(_prefabQuery);
         }
 
         protected override void OnUpdate()
         {
-            m_GeometryCompositions.Update(this);
+            _compositionLookup.Update(this);
 
-            var entities = m_PrefabQuery.ToEntityArray(Allocator.Temp);
-            var detailData = m_PrefabQuery.ToComponentDataArray<T>(Allocator.Temp);
+            var entities = _prefabQuery.ToEntityArray(Allocator.Temp);
+            var detailData = _prefabQuery.ToComponentDataArray<T>(Allocator.Temp);
 
             if (entities.Length > 0)
-                Mod.log.Info($"Processing {entities.Length} {typeof(T).Name} prefab entities");
+                Mod.LOG.Info($"Processing {entities.Length} {typeof(T).Name} prefab entities");
 
             for (var i = 0; i < entities.Length; i++)
             {
                 var priceCoef = PriceCoefficient(detailData[i]);
                 var upkeepCoef = UpkeepCoefficient(detailData[i]);
 
-                var compositions = m_GeometryCompositions[entities[i]];
+                var compositions = _compositionLookup[entities[i]];
 
                 for (var j = 0; j < compositions.Length; j++)
                 {
@@ -80,7 +80,7 @@ namespace PriceAdjuster.Systems.Net.Lookup
                         placeable.m_UpkeepCost = originals.OriginalUpkeep * upkeepCoef;
                         EntityManager.SetComponentData(compEntity, placeable);
 
-                        Mod.log.Debug(
+                        Mod.LOG.Debug(
                             $"{typeof(T).Name} composition initialized: price {originals.OriginalPrice} -> {placeable.m_ConstructionCost}, upkeep {originals.OriginalUpkeep} -> {placeable.m_UpkeepCost}");
                     }
                     else if (EntityManager.HasComponent<ScheduledPriceRecalculation>(compEntity))
@@ -95,7 +95,7 @@ namespace PriceAdjuster.Systems.Net.Lookup
 
                         EntityManager.RemoveComponent<ScheduledPriceRecalculation>(compEntity);
 
-                        Mod.log.Debug(
+                        Mod.LOG.Debug(
                             $"{typeof(T).Name} composition recalculated: price {originals.OriginalPrice} -> {placeable.m_ConstructionCost}, upkeep {originals.OriginalUpkeep} -> {placeable.m_UpkeepCost}");
                     }
                 }
