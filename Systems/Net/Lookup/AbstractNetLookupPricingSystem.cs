@@ -80,8 +80,10 @@ namespace PriceAdjuster.Systems.Net.Lookup
                         placeable.m_UpkeepCost = originals.OriginalUpkeep * upkeepCoef;
                         EntityManager.SetComponentData(compEntity, placeable);
 
-                        Mod.LOG.Debug(
-                            $"{typeof(T).Name} composition initialized: price {originals.OriginalPrice} -> {placeable.m_ConstructionCost}, upkeep {originals.OriginalUpkeep} -> {placeable.m_UpkeepCost}");
+                        Mod.LOG.DebugFormat(
+                            "{0} composition initialized: price {1} -> {2}, upkeep {3} -> {4}", typeof(T).Name,
+                            originals.OriginalPrice, placeable.m_ConstructionCost, originals.OriginalUpkeep,
+                            placeable.m_UpkeepCost);
                         initializedEntities++;
                     }
                     else if (EntityManager.HasComponent<ScheduledPriceRecalculation>(compEntity))
@@ -96,8 +98,10 @@ namespace PriceAdjuster.Systems.Net.Lookup
 
                         EntityManager.RemoveComponent<ScheduledPriceRecalculation>(compEntity);
 
-                        Mod.LOG.Debug(
-                            $"{typeof(T).Name} composition recalculated: price {originals.OriginalPrice} -> {placeable.m_ConstructionCost}, upkeep {originals.OriginalUpkeep} -> {placeable.m_UpkeepCost}");
+                        Mod.LOG.DebugFormat(
+                            "{0} composition recalculated: price {1} -> {2}, upkeep {3} -> {4}", typeof(T).Name,
+                            originals.OriginalPrice, placeable.m_ConstructionCost, originals.OriginalUpkeep,
+                            placeable.m_UpkeepCost);
                         recalculatedEntities++;
                     }
                 }
@@ -107,10 +111,10 @@ namespace PriceAdjuster.Systems.Net.Lookup
             detailData.Dispose();
 
             if (initializedEntities > 0)
-                Mod.LOG.Info($"Found {initializedEntities} {typeof(T).Name} entities to be initialized!");
+                Mod.LOG.InfoFormat("Found {0} {1} entities to be initialized!", initializedEntities, typeof(T).Name);
             
             if (recalculatedEntities > 0)
-                Mod.LOG.Info($"Found {recalculatedEntities} {typeof(T).Name} entities to be updated!");
+                Mod.LOG.InfoFormat("Found {0} {1} entities to be updated!", recalculatedEntities, typeof(T).Name);
         }
 
         public override int GetUpdateInterval(SystemUpdatePhase phase)

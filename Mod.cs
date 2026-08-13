@@ -27,7 +27,7 @@ namespace PriceAdjuster
         public void OnLoad(UpdateSystem updateSystem)
         {
             if (GameManager.instance.modManager.TryGetExecutableAsset(this, out var asset))
-                LOG.Info($"Current mod asset at {asset.path}");
+                LOG.InfoFormat("Current mod asset at {0}", asset.path);
 
             Settings = new PriceSettings(this);
             Settings.RegisterInOptionsUI();
@@ -72,7 +72,7 @@ namespace PriceAdjuster
         public static void SchedulePriceRecalculation()
         {
             ScheduledRecalculationTime = Time.unscaledTime + 1f;
-            LOG.Debug($"Scheduled recalc at time {ScheduledRecalculationTime}");
+            LOG.DebugFormat("Scheduled recalc at time {0}", ScheduledRecalculationTime);
         }
     }
 }

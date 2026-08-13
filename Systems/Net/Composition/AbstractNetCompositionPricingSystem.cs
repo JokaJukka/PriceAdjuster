@@ -64,7 +64,7 @@ namespace PriceAdjuster.Systems.Net.Composition
             var entitiesDetailData = _initialQuery.ToComponentDataArray<T>(Allocator.Temp);
 
             if (entitiesData.Length > 0)
-                Mod.LOG.Info($"Found {entitiesData.Length} {typeof(T).Name} entities to be initialized!");
+                Mod.LOG.InfoFormat("Found {0} {1} entities to be initialized!", entitiesData.Length, typeof(T).Name);
 
             for (var i = 0; i < entitiesData.Length; i++)
             {
@@ -89,7 +89,7 @@ namespace PriceAdjuster.Systems.Net.Composition
             var entitiesDetailData = _recalcQuery.ToComponentDataArray<T>(Allocator.Temp);
 
             if (entitiesData.Length > 0)
-                Mod.LOG.Info($"Found {entitiesData.Length} {typeof(T).Name} entities to be updated!");
+                Mod.LOG.InfoFormat("Found {0} {1} entities to be updated!", entitiesData.Length, typeof(T).Name);
 
             for (var i = 0; i < entitiesData.Length; i++)
             {
@@ -112,8 +112,8 @@ namespace PriceAdjuster.Systems.Net.Composition
             var newUpkeep = originalPlaceableValues.OriginalUpkeep * UpkeepCoefficient(detailData);
             entityData.m_UpkeepCost = newUpkeep;
 
-            Mod.LOG.Debug(
-                $"Price: {originalPlaceableValues.OriginalPrice} -> {newPrice}; Upkeep: {originalPlaceableValues.OriginalUpkeep} -> {newUpkeep}");
+            Mod.LOG.DebugFormat("Price: {0} -> {1}; Upkeep: {2} -> {3}", originalPlaceableValues.OriginalPrice,
+                newPrice, originalPlaceableValues.OriginalUpkeep, newUpkeep);
 
             return entityData;
         }

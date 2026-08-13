@@ -86,7 +86,7 @@ namespace PriceAdjuster.Systems.Subnet
 
                 var originalCost = EntityManager.GetComponentData<OriginalPlaceableNetProps>(entity).OriginalPrice;
                 var newCost = CalculateInterchangeCost(entity, originalCost);
-                Mod.LOG.Debug($"Interchange price: {originalCost} -> {newCost}");
+                Mod.LOG.DebugFormat("Interchange price: {0} -> {1}", originalCost, newCost);
 
                 objectData.m_ConstructionCost = (uint)Mathf.Clamp(newCost, 0, uint.MaxValue);
 
@@ -108,7 +108,7 @@ namespace PriceAdjuster.Systems.Subnet
                 return originalCost;
             }
 
-            Mod.LOG.Info($"Calculating subnet price from {subNetBuffer.Length} elements");
+            Mod.LOG.InfoFormat("Calculating subnet price from {0} elements", subNetBuffer.Length);
 
             var weightedCoefficientSum = 0f;
             var totalLength = 0f;
@@ -127,7 +127,7 @@ namespace PriceAdjuster.Systems.Subnet
                 return originalCost;
 
             var weightedCoefficient = weightedCoefficientSum / totalLength;
-            Mod.LOG.Debug($"Interchange coefficient: {weightedCoefficient:F2}");
+            Mod.LOG.DebugFormat("Interchange coefficient: {0:F2}", weightedCoefficient);
 
             return (uint)Mathf.Clamp(originalCost * weightedCoefficient, 0, uint.MaxValue);
         }
