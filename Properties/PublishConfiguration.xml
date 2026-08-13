@@ -45,7 +45,7 @@ Kudos to [u/dorin21](https://www.reddit.com/user/dorin21/) for sourcing a [resou
     <!--Link to the forum post where the mod can be discussed-->
     <ForumLink Value="https://forum.paradoxplaza.com/forum/threads/priceadjuster.1936814/"/>
     <!--Version of the mod-->
-    <ModVersion Value="1.0.0"/>
+    <ModVersion Value="1.0.1"/>
     <!--Recommended version of the base game to use the mod-->
     <GameVersion Value="1.6.*"/>
     <!--Dependency for the mod, can be set multiple times-->
@@ -55,15 +55,14 @@ Kudos to [u/dorin21](https://www.reddit.com/user/dorin21/) for sourcing a [resou
     <!--Change log for new version. Single line or multi line. Supports minimal markdown subset-->
     <ChangeLog>
         <!-- @formatter:off -->
-- added ability to adjust electricity cable prices &amp; upkeep
-- added ability to adjust water and sewage pipe prices &amp; upkeep
-- tidy up settings pages
-- tweak the "Balanced" preset
-- exclude unneeded values from the settings file
+- remove leftover debugging code
+- fix logging spam for lookup systems
+- other logging improvements
         <!-- @formatter:on -->
     </ChangeLog>
     <!--External link, can be set multiple times. supported types are "discord", "github", "youtube", "twitch", "x", "paypal", "patreon", "buymeacoffee", "kofi", "crowdin", "gitlab", "gofundme"-->
     <ExternalLink Type="github" Url="https://github.com/JokaJukka/PriceAdjuster"/>
+    <ExternalLink Type="discord" Url="https://discord.gg/HTav7ARPs2"/>
     <!--Supported values Public, Private, Unlisted-->
     <AccessLevel Value="Public"/>
 </Publish>
