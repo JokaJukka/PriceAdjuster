@@ -45,8 +45,8 @@ namespace PriceAdjuster.Systems.Net.Lookup
             var entities = _prefabQuery.ToEntityArray(Allocator.Temp);
             var detailData = _prefabQuery.ToComponentDataArray<T>(Allocator.Temp);
 
-            if (entities.Length > 0)
-                Mod.LOG.Info($"Processing {entities.Length} {typeof(T).Name} prefab entities");
+            var initializedEntities = 0;
+            var recalculatedEntities = 0;
 
             for (var i = 0; i < entities.Length; i++)
             {
@@ -82,6 +82,7 @@ namespace PriceAdjuster.Systems.Net.Lookup
 
                         Mod.LOG.Debug(
                             $"{typeof(T).Name} composition initialized: price {originals.OriginalPrice} -> {placeable.m_ConstructionCost}, upkeep {originals.OriginalUpkeep} -> {placeable.m_UpkeepCost}");
+                        initializedEntities++;
                     }
                     else if (EntityManager.HasComponent<ScheduledPriceRecalculation>(compEntity))
                     {
@@ -97,12 +98,19 @@ namespace PriceAdjuster.Systems.Net.Lookup
 
                         Mod.LOG.Debug(
                             $"{typeof(T).Name} composition recalculated: price {originals.OriginalPrice} -> {placeable.m_ConstructionCost}, upkeep {originals.OriginalUpkeep} -> {placeable.m_UpkeepCost}");
+                        recalculatedEntities++;
                     }
                 }
             }
 
             entities.Dispose();
             detailData.Dispose();
+
+            if (initializedEntities > 0)
+                Mod.LOG.Info($"Found {initializedEntities} {typeof(T).Name} entities to be initialized!");
+            
+            if (recalculatedEntities > 0)
+                Mod.LOG.Info($"Found {recalculatedEntities} {typeof(T).Name} entities to be updated!");
         }
 
         public override int GetUpdateInterval(SystemUpdatePhase phase)

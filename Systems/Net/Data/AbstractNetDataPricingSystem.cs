@@ -61,7 +61,7 @@ namespace PriceAdjuster.Systems.Net.Data
             var entitiesDetailData = _initialQuery.ToComponentDataArray<T>(Allocator.Temp);
 
             if (entitiesData.Length > 0)
-                Mod.LOG.Info($"Found {entitiesData.Length} {typeof(T)} entities to be initialized!");
+                Mod.LOG.Info($"Found {entitiesData.Length} {typeof(T).Name} entities to be initialized!");
 
             for (var i = 0; i < entitiesData.Length; i++)
             {
@@ -86,7 +86,7 @@ namespace PriceAdjuster.Systems.Net.Data
             var entitiesDetailData = _recalcQuery.ToComponentDataArray<T>(Allocator.Temp);
 
             if (entitiesData.Length > 0)
-                Mod.LOG.Info($"Found {entitiesData.Length} {typeof(T)} entities to be updated!");
+                Mod.LOG.Info($"Found {entitiesData.Length} {typeof(T).Name} entities to be updated!");
 
             for (var i = 0; i < entitiesData.Length; i++)
             {
