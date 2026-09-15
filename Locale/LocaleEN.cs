@@ -41,11 +41,19 @@ namespace PriceAdjuster.Locale
                     "Configures the pricing with predefined preset"
                 },
                 {
-                    _settings.GetEnumValueLocaleID(PriceSettings.PresetsEnum.Vanilla),
-                    "Vanilla - Base Game prices"
+                    _settings.GetEnumValueLocaleID(PriceSettings.PresetsEnum.CityPainter),
+                    "City Painter (0.5x Base Game)"
                 },
-                { _settings.GetEnumValueLocaleID(PriceSettings.PresetsEnum.Balanced), "Balanced" },
+                {
+                    _settings.GetEnumValueLocaleID(PriceSettings.PresetsEnum.Vanilla),
+                    "Vanilla (Base Game prices)"
+                },
+                { _settings.GetEnumValueLocaleID(PriceSettings.PresetsEnum.Balanced), "Balanced (Recommended)" },
                 { _settings.GetEnumValueLocaleID(PriceSettings.PresetsEnum.Realistic), "Realistic" },
+                {
+                    _settings.GetEnumValueLocaleID(PriceSettings.PresetsEnum.Hardcore),
+                    "Hardcore"
+                },
                 { _settings.GetEnumValueLocaleID(PriceSettings.PresetsEnum.Custom), "Custom" },
 
                 {

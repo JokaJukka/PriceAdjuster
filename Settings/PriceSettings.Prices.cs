@@ -8,9 +8,11 @@ namespace PriceAdjuster.Settings
     {
         public enum PresetsEnum
         {
+            CityPainter,
             Vanilla,
             Balanced,
             Realistic,
+            Hardcore,
             Custom
         }
 
@@ -34,16 +36,15 @@ namespace PriceAdjuster.Settings
         [SettingsUIDisableByCondition(typeof(PriceSettings), nameof(IsNotCustomPreset))]
         public float RoadPriceMultiplier
         {
-            get
+            get => Preset switch
             {
-                return Preset switch
-                {
-                    PresetsEnum.Vanilla => 1f,
-                    PresetsEnum.Balanced => 2f,
-                    PresetsEnum.Realistic => 6f,
-                    _ => CustomRoadPriceMultiplier
-                };
-            }
+                PresetsEnum.CityPainter => 0.5f,
+                PresetsEnum.Vanilla => 1f,
+                PresetsEnum.Balanced => 2f,
+                PresetsEnum.Realistic => 6f,
+                PresetsEnum.Hardcore => 12f,
+                PresetsEnum.Custom => CustomRoadPriceMultiplier
+            };
             set => CustomRoadPriceMultiplier = value;
         }
 
@@ -57,10 +58,12 @@ namespace PriceAdjuster.Settings
             {
                 return Preset switch
                 {
+                    PresetsEnum.CityPainter => 0.5f,
                     PresetsEnum.Vanilla => 1f,
                     PresetsEnum.Balanced => 6.5f,
                     PresetsEnum.Realistic => 20f,
-                    _ => CustomHighwayPriceMultiplier
+                    PresetsEnum.Hardcore => 40f,
+                    PresetsEnum.Custom => CustomHighwayPriceMultiplier
                 };
             }
             set => CustomHighwayPriceMultiplier = value;
@@ -76,10 +79,12 @@ namespace PriceAdjuster.Settings
             {
                 return Preset switch
                 {
+                    PresetsEnum.CityPainter => 0.5f,
                     PresetsEnum.Vanilla => 1f,
                     PresetsEnum.Balanced => 2f,
                     PresetsEnum.Realistic => 5f,
-                    _ => CustomRoundaboutPriceMultiplier
+                    PresetsEnum.Hardcore => 10f,
+                    PresetsEnum.Custom => CustomRoundaboutPriceMultiplier
                 };
             }
             set => CustomRoundaboutPriceMultiplier = value;
@@ -95,10 +100,12 @@ namespace PriceAdjuster.Settings
             {
                 return Preset switch
                 {
+                    PresetsEnum.CityPainter => 0.5f,
                     PresetsEnum.Vanilla => 1f,
                     PresetsEnum.Balanced => 4f,
                     PresetsEnum.Realistic => 12f,
-                    _ => CustomTrainTrackPriceMultiplier
+                    PresetsEnum.Hardcore => 24f,
+                    PresetsEnum.Custom => CustomTrainTrackPriceMultiplier
                 };
             }
             set => CustomTrainTrackPriceMultiplier = value;
@@ -114,10 +121,12 @@ namespace PriceAdjuster.Settings
             {
                 return Preset switch
                 {
+                    PresetsEnum.CityPainter => 0.5f,
                     PresetsEnum.Vanilla => 1f,
                     PresetsEnum.Balanced => 6.5f,
                     PresetsEnum.Realistic => 20f,
-                    _ => CustomTramTrackPriceMultiplier
+                    PresetsEnum.Hardcore => 40f,
+                    PresetsEnum.Custom => CustomTramTrackPriceMultiplier
                 };
             }
             set => CustomTramTrackPriceMultiplier = value;
@@ -133,10 +142,12 @@ namespace PriceAdjuster.Settings
             {
                 return Preset switch
                 {
+                    PresetsEnum.CityPainter => 0.5f,
                     PresetsEnum.Vanilla => 1f,
                     PresetsEnum.Balanced => 6.5f,
                     PresetsEnum.Realistic => 20f,
-                    _ => CustomSubwayTrackPriceMultiplier
+                    PresetsEnum.Hardcore => 40f,
+                    PresetsEnum.Custom => CustomSubwayTrackPriceMultiplier
                 };
             }
             set => CustomSubwayTrackPriceMultiplier = value;
@@ -152,10 +163,12 @@ namespace PriceAdjuster.Settings
             {
                 return Preset switch
                 {
+                    PresetsEnum.CityPainter => 0.5f,
                     PresetsEnum.Vanilla => 1f,
                     PresetsEnum.Balanced => 3.5f,
                     PresetsEnum.Realistic => 10f,
-                    _ => CustomLowVoltagePriceMultiplier
+                    PresetsEnum.Hardcore => 20f,
+                    PresetsEnum.Custom => CustomLowVoltagePriceMultiplier
                 };
             }
             set => CustomLowVoltagePriceMultiplier = value;
@@ -171,10 +184,12 @@ namespace PriceAdjuster.Settings
             {
                 return Preset switch
                 {
+                    PresetsEnum.CityPainter => 0.5f,
                     PresetsEnum.Vanilla => 1f,
                     PresetsEnum.Balanced => 5f,
                     PresetsEnum.Realistic => 15f,
-                    _ => CustomHighVoltagePriceMultiplier
+                    PresetsEnum.Hardcore => 30f,
+                    PresetsEnum.Custom => CustomHighVoltagePriceMultiplier
                 };
             }
             set => CustomHighVoltagePriceMultiplier = value;
@@ -190,10 +205,12 @@ namespace PriceAdjuster.Settings
             {
                 return Preset switch
                 {
+                    PresetsEnum.CityPainter => 0.5f,
                     PresetsEnum.Vanilla => 1f,
                     PresetsEnum.Balanced => 3f,
                     PresetsEnum.Realistic => 8f,
-                    _ => CustomWaterPriceMultiplier
+                    PresetsEnum.Hardcore => 16f,
+                    PresetsEnum.Custom => CustomWaterPriceMultiplier
                 };
             }
             set => CustomWaterPriceMultiplier = value;
@@ -209,10 +226,12 @@ namespace PriceAdjuster.Settings
             {
                 return Preset switch
                 {
+                    PresetsEnum.CityPainter => 0.5f,
                     PresetsEnum.Vanilla => 1f,
                     PresetsEnum.Balanced => 3f,
                     PresetsEnum.Realistic => 8f,
-                    _ => CustomSewagePriceMultiplier
+                    PresetsEnum.Hardcore => 16f,
+                    PresetsEnum.Custom => CustomSewagePriceMultiplier
                 };
             }
             set => CustomSewagePriceMultiplier = value;

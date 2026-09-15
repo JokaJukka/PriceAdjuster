@@ -5,6 +5,8 @@
         <!--The file where mod information which is required for publishing mod on PDX mods are stored-->
         <PublishConfigurationPath>Properties/PublishConfiguration.xml</PublishConfigurationPath>
         <TargetFramework>net48</TargetFramework>
+        <WarningsAsErrors>CS8509</WarningsAsErrors>
+        <NoWarn>CS8524</NoWarn>
     </PropertyGroup>
 
     <!-- Read toolchain path from process-level env var (not User-level/registry) -->

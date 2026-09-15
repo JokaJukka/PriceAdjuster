@@ -90,11 +90,13 @@ recalculate all prices" button in the Advanced settings tab.
 
 ### Presets
 
-Price multipliers are organized into four presets defined in `PriceSettings.Prices.cs`:
+Price multipliers are organized into multiple presets defined in `PriceSettings.Prices.cs`:
 
+- **Road Painter** -- decreased game prices (all multipliers at 0.5x)
 - **Vanilla** -- base game prices (all multipliers at 1.0x)
-- **Balanced** -- moderately increased costs
+- **Balanced** -- moderately increased costs, recommended setting
 - **Realistic** -- significantly increased costs
+- **Hardcore** -- extremely increased costs
 - **Custom** -- user-defined via individual sliders
 
 Preset values are hardcoded in the `PresetsEnum` property getters. When the active preset is not `Custom`, the sliders

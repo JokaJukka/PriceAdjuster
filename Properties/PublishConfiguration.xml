@@ -16,8 +16,13 @@ Is your city drowning in millions of bucks? Does the game feel like a road paint
     - set prices individually for train, tram &amp; subway tracks
     - set prices individually for low/high voltage cables
     - set prices individually for water/sewage pipes
-    - tweak pricing manually or choose from three included presets (Vanilla, Balanced, Realistic)
 - adjust pricing of roundabouts &amp; cul-de-sacs!
+- tweak pricing manually or choose from five included presets!
+    - Road Painter (0.5x of base game values)
+    - Vanilla (base game values, just for reference)
+    - Balanced (recommended setting; realistic-ish, but still fun)
+    - Realistic (adjusted to be as realistic as possible compared to pricing of service buildings/other stuff)
+    - Hardcore (for those who want to take a loan just to build a country road 💀)
 - more to come!
 
 ## Planned features
@@ -45,7 +50,7 @@ Kudos to [u/dorin21](https://www.reddit.com/user/dorin21/) for sourcing a [resou
     <!--Link to the forum post where the mod can be discussed-->
     <ForumLink Value="https://forum.paradoxplaza.com/forum/threads/priceadjuster.1936814/"/>
     <!--Version of the mod-->
-    <ModVersion Value="1.0.1"/>
+    <ModVersion Value="1.1.0"/>
     <!--Recommended version of the base game to use the mod-->
     <GameVersion Value="1.6.*"/>
     <!--Dependency for the mod, can be set multiple times-->
@@ -55,9 +60,10 @@ Kudos to [u/dorin21](https://www.reddit.com/user/dorin21/) for sourcing a [resou
     <!--Change log for new version. Single line or multi line. Supports minimal markdown subset-->
     <ChangeLog>
         <!-- @formatter:off -->
-- remove leftover debugging code
-- fix logging spam for lookup systems
-- other logging improvements
+- added two new presets
+    - Road Painter (0.5x of base game values)
+    - Hardcore (for those who want to take a loan just to build a country road 💀)
+- raise max slider value for prices to 40x
         <!-- @formatter:on -->
     </ChangeLog>
     <!--External link, can be set multiple times. supported types are "discord", "github", "youtube", "twitch", "x", "paypal", "patreon", "buymeacoffee", "kofi", "crowdin", "gitlab", "gofundme"-->
