@@ -1,5 +1,4 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
-
     <PropertyGroup>
         <Configurations>Debug;Release</Configurations>
 
@@ -8,10 +7,54 @@
         <TargetFramework>net48</TargetFramework>
     </PropertyGroup>
 
-    <!--Imports must be after PropertyGroup block-->
-    <Import Project="Mod.props"/>
-    <Import Project="Mod.targets"/>
+    <!-- Read toolchain path from process-level env var (not User-level/registry) -->
+    <PropertyGroup>
+        <_CSII_ToolPath>$([System.Environment]::GetEnvironmentVariable('CSII_TOOLPATH'))</_CSII_ToolPath>
+    </PropertyGroup>
 
+    <!-- Import from toolchain — always gets the latest version on game updates -->
+    <Import Project="$(_CSII_ToolPath)\Mod.props"/>
+    <Import Project="$(_CSII_ToolPath)\Mod.targets"/>
+
+    <!-- Linux compatibility: re-read env vars at process level.
+         Mod.props uses EnvironmentVariableTarget.User which reads from the Windows
+         registry. On Linux, env vars are only available at process level. On Windows,
+         both are identical, so this is harmless. -->
+    <PropertyGroup Condition="'$(ManagedPath)' == ''">
+        <ManagedPath>$([System.Environment]::GetEnvironmentVariable('CSII_MANAGEDPATH'))</ManagedPath>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(UserDataPath)' == ''">
+        <UserDataPath>$([System.Environment]::GetEnvironmentVariable('CSII_USERDATAPATH'))</UserDataPath>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(LocalModsPath)' == ''">
+        <LocalModsPath>$([System.Environment]::GetEnvironmentVariable('CSII_LOCALMODSPATH'))</LocalModsPath>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(UnityModProjectPath)' == ''">
+        <UnityModProjectPath>$([System.Environment]::GetEnvironmentVariable('CSII_UNITYMODPROJECTPATH'))</UnityModProjectPath>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(ModPostProcessorPath)' == ''">
+        <ModPostProcessorPath>$([System.Environment]::GetEnvironmentVariable('CSII_MODPOSTPROCESSORPATH'))</ModPostProcessorPath>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(ModPublisherPath)' == ''">
+        <ModPublisherPath>$([System.Environment]::GetEnvironmentVariable('CSII_MODPUBLISHERPATH'))</ModPublisherPath>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(EntitiesVersion)' == ''">
+        <EntitiesVersion>$([System.Environment]::GetEnvironmentVariable('CSII_ENTITIESVERSION'))</EntitiesVersion>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(AssemblySearchPathsEnv)' == ''">
+        <AssemblySearchPathsEnv>$([System.Environment]::GetEnvironmentVariable('CSII_ASSEMBLYSEARCHPATH'))</AssemblySearchPathsEnv>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(MSCORLIBPath)' == ''">
+        <MSCORLIBPath>$([System.Environment]::GetEnvironmentVariable('CSII_MSCORLIBPATH'))</MSCORLIBPath>
+    </PropertyGroup>
+    <!-- Derived properties that were computed with empty values above -->
+    <PropertyGroup Condition="'$(UnityModProjectPath)' != '' AND '$(EntitiesVersion)' != ''">
+        <EntityPackagePath>$(UnityModProjectPath)\Library\PackageCache\com.unity.entities@$(EntitiesVersion)\Unity.Entities\SourceGenerators</EntityPackagePath>
+        <UserAssemblySearchPaths>$(AssemblySearchPathsEnv.Split(';', StringSplitOptions.RemoveEmptyEntries))</UserAssemblySearchPaths>
+        <AssemblySearchPaths>$(ManagedPath);$(UserAssemblySearchPaths)</AssemblySearchPaths>
+    </PropertyGroup>
+
+    <!-- Custom overrides: NuGet ref filtering + Debug-only platform stripping -->
     <Target Name="CustomModPostProcessorConfig" AfterTargets="ModPostProcessorConfig">
         <ItemGroup>
             <_ModPostProcessorRefs Include="@(ReferencePath)" Condition="!$([System.String]::Copy('%(Identity)').Contains('.nuget'))"/>
