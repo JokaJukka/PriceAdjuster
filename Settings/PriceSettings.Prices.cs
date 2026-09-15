@@ -29,7 +29,7 @@ namespace PriceAdjuster.Settings
         public PresetsEnum Preset { get; set; }
 
         [Exclude]
-        [SettingsUISlider(min = 0.5f, max = 25f, step = 0.5f, unit = Unit.kFloatTwoFractions)]
+        [SettingsUISlider(min = 0.5f, max = 40f, step = 0.5f, unit = Unit.kFloatTwoFractions)]
         [SettingsUISection(PricesTab, RoadTypeGroup)]
         [SettingsUIDisableByCondition(typeof(PriceSettings), nameof(IsNotCustomPreset))]
         public float RoadPriceMultiplier
@@ -48,7 +48,7 @@ namespace PriceAdjuster.Settings
         }
 
         [Exclude]
-        [SettingsUISlider(min = 0.5f, max = 25f, step = 0.5f, unit = Unit.kFloatTwoFractions)]
+        [SettingsUISlider(min = 0.5f, max = 40f, step = 0.5f, unit = Unit.kFloatTwoFractions)]
         [SettingsUISection(PricesTab, RoadTypeGroup)]
         [SettingsUIDisableByCondition(typeof(PriceSettings), nameof(IsNotCustomPreset))]
         public float HighwayPriceMultiplier
@@ -67,7 +67,7 @@ namespace PriceAdjuster.Settings
         }
 
         [Exclude]
-        [SettingsUISlider(min = 0.5f, max = 25f, step = 0.5f, unit = Unit.kFloatTwoFractions)]
+        [SettingsUISlider(min = 0.5f, max = 40f, step = 0.5f, unit = Unit.kFloatTwoFractions)]
         [SettingsUISection(PricesTab, RoadTypeGroup)]
         [SettingsUIDisableByCondition(typeof(PriceSettings), nameof(IsNotCustomPreset))]
         public float RoundaboutPriceMultiplier
@@ -86,7 +86,7 @@ namespace PriceAdjuster.Settings
         }
 
         [Exclude]
-        [SettingsUISlider(min = 0.5f, max = 25f, step = 0.5f, unit = Unit.kFloatTwoFractions)]
+        [SettingsUISlider(min = 0.5f, max = 40f, step = 0.5f, unit = Unit.kFloatTwoFractions)]
         [SettingsUISection(PricesTab, TrackTypeGroup)]
         [SettingsUIDisableByCondition(typeof(PriceSettings), nameof(IsNotCustomPreset))]
         public float TrainTrackPriceMultiplier
@@ -105,7 +105,7 @@ namespace PriceAdjuster.Settings
         }
 
         [Exclude]
-        [SettingsUISlider(min = 0.5f, max = 25f, step = 0.5f, unit = Unit.kFloatTwoFractions)]
+        [SettingsUISlider(min = 0.5f, max = 40f, step = 0.5f, unit = Unit.kFloatTwoFractions)]
         [SettingsUISection(PricesTab, TrackTypeGroup)]
         [SettingsUIDisableByCondition(typeof(PriceSettings), nameof(IsNotCustomPreset))]
         public float TramTrackPriceMultiplier
@@ -124,7 +124,7 @@ namespace PriceAdjuster.Settings
         }
 
         [Exclude]
-        [SettingsUISlider(min = 0.5f, max = 25f, step = 0.5f, unit = Unit.kFloatTwoFractions)]
+        [SettingsUISlider(min = 0.5f, max = 40f, step = 0.5f, unit = Unit.kFloatTwoFractions)]
         [SettingsUISection(PricesTab, TrackTypeGroup)]
         [SettingsUIDisableByCondition(typeof(PriceSettings), nameof(IsNotCustomPreset))]
         public float SubwayTrackPriceMultiplier
@@ -143,7 +143,7 @@ namespace PriceAdjuster.Settings
         }
 
         [Exclude]
-        [SettingsUISlider(min = 0.5f, max = 25f, step = 0.5f, unit = Unit.kFloatTwoFractions)]
+        [SettingsUISlider(min = 0.5f, max = 40f, step = 0.5f, unit = Unit.kFloatTwoFractions)]
         [SettingsUISection(PricesTab, UtilityTypeGroup)]
         [SettingsUIDisableByCondition(typeof(PriceSettings), nameof(IsNotCustomPreset))]
         public float LowVoltagePriceMultiplier
@@ -162,7 +162,7 @@ namespace PriceAdjuster.Settings
         }
 
         [Exclude]
-        [SettingsUISlider(min = 0.5f, max = 25f, step = 0.5f, unit = Unit.kFloatTwoFractions)]
+        [SettingsUISlider(min = 0.5f, max = 40f, step = 0.5f, unit = Unit.kFloatTwoFractions)]
         [SettingsUISection(PricesTab, UtilityTypeGroup)]
         [SettingsUIDisableByCondition(typeof(PriceSettings), nameof(IsNotCustomPreset))]
         public float HighVoltagePriceMultiplier
@@ -181,7 +181,7 @@ namespace PriceAdjuster.Settings
         }
 
         [Exclude]
-        [SettingsUISlider(min = 0.5f, max = 25f, step = 0.5f, unit = Unit.kFloatTwoFractions)]
+        [SettingsUISlider(min = 0.5f, max = 40f, step = 0.5f, unit = Unit.kFloatTwoFractions)]
         [SettingsUISection(PricesTab, UtilityTypeGroup)]
         [SettingsUIDisableByCondition(typeof(PriceSettings), nameof(IsNotCustomPreset))]
         public float WaterPriceMultiplier
@@ -200,7 +200,7 @@ namespace PriceAdjuster.Settings
         }
 
         [Exclude]
-        [SettingsUISlider(min = 0.5f, max = 25f, step = 0.5f, unit = Unit.kFloatTwoFractions)]
+        [SettingsUISlider(min = 0.5f, max = 40f, step = 0.5f, unit = Unit.kFloatTwoFractions)]
         [SettingsUISection(PricesTab, UtilityTypeGroup)]
         [SettingsUIDisableByCondition(typeof(PriceSettings), nameof(IsNotCustomPreset))]
         public float SewagePriceMultiplier

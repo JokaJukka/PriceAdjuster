@@ -60,7 +60,7 @@
             <_ModPostProcessorRefs Include="@(ReferencePath)" Condition="!$([System.String]::Copy('%(Identity)').Contains('.nuget'))"/>
         </ItemGroup>
         <PropertyGroup>
-            <ModPostProcessorArgs>"$(ModPostProcessorFullPath)" PostProcess "$(TargetPath)" -u "$(UnityModProjectFullPath)" @(_ModPostProcessorRefs->'-r "%(Identity)"', ' ') -p Windows -p macOS -p Linux -d -v</ModPostProcessorArgs>
+            <ModPostProcessorArgs>"$(ModPostProcessorFullPath)" PostProcess "$(TargetPath)" -u "$(UnityModProjectFullPath)" @(_ModPostProcessorRefs->'-r "%(Identity)"', ' ') -p Windows -d -v</ModPostProcessorArgs>
         </PropertyGroup>
     </Target>
 
