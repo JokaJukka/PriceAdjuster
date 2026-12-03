@@ -50,9 +50,9 @@ Kudos to [u/dorin21](https://www.reddit.com/user/dorin21/) for sourcing a [resou
     <!--Link to the forum post where the mod can be discussed-->
     <ForumLink Value="https://forum.paradoxplaza.com/forum/threads/priceadjuster.1936814/"/>
     <!--Version of the mod-->
-    <ModVersion Value="1.1.0"/>
+    <ModVersion Value="1.2.0"/>
     <!--Recommended version of the base game to use the mod-->
-    <GameVersion Value="1.6.*"/>
+    <GameVersion Value="1.7.*"/>
     <!--Dependency for the mod, can be set multiple times-->
     <Dependency Id=""/>
     <!--Required DLC, can be set multiple times. Supported values are "Landmark Buildings", "San Fransisco Set", "Beach Properties", "Urban Promenades", "Modern Architecture"-->
@@ -60,10 +60,7 @@ Kudos to [u/dorin21](https://www.reddit.com/user/dorin21/) for sourcing a [resou
     <!--Change log for new version. Single line or multi line. Supports minimal markdown subset-->
     <ChangeLog>
         <!-- @formatter:off -->
-- added two new presets
-    - Road Painter (0.5x of base game values)
-    - Hardcore (for those who want to take a loan just to build a country road 💀)
-- raise max slider value for prices to 40x
+- compatibility with patch 1.7.0f1
         <!-- @formatter:on -->
     </ChangeLog>
     <!--External link, can be set multiple times. supported types are "discord", "github", "youtube", "twitch", "x", "paypal", "patreon", "buymeacoffee", "kofi", "crowdin", "gitlab", "gofundme"-->
